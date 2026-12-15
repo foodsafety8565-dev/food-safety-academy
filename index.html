@@ -829,5 +829,36 @@
             <p>衛生講習訓練機構：南臺科技大學｜協辦單位：統一食安中心食安學院</p>
         </div>
     </footer>
+    <script>
+        (async () => {
+            const endpoint = "https://food-safety-registration.foodsafety8565.workers.dev/api/registration-links";
+            const rows = document.querySelectorAll("#courses .course-table tbody tr");
+            try {
+                const response = await fetch(endpoint, {
+                    credentials: "omit",
+                    cache: "no-store",
+                    signal: AbortSignal.timeout(7000),
+                });
+                if (!response.ok) return;
+                const links = await response.json();
+                if (!links || typeof links !== "object" || Array.isArray(links)) return;
+                for (const row of rows) {
+                    const number = row.cells[0]?.textContent.trim();
+                    const button = row.querySelector(".register-btn");
+                    if (!button || !number) continue;
+                    const email = button.dataset.emailHref || button.getAttribute("href");
+                    if (!email?.startsWith("mailto:")) continue;
+                    const candidate = Object.hasOwn(links, number) ? links[number] : null;
+                    const destination = typeof candidate === "string" ? URL.parse(candidate) : null;
+                    const isForm = destination?.protocol === "https:" && !destination.username && !destination.password;
+                    button.dataset.emailHref = email;
+                    button.href = isForm ? destination.href : email;
+                    button.textContent = isForm ? "立即報名" : "Email 報名";
+                }
+            } catch {
+                // Keep the original registration links if the service is unavailable.
+            }
+        })();
+    </script>
 </body>
 </html>
