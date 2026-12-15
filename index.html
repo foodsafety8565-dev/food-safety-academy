@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="統一食安學院 2027 年度食品安全教育訓練，提供台南、台北、線上與混合課程，查看課程日期、費用及報名資訊。">
+    <title>統一食安學院｜2027 年度食品安全課程</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --ink: #18302b;
+            --muted: #485e54;
+            --brand: #194b40;
+            --line: #d8e3db;
+            --surface: #fff;
+            --paper: #f4f7f2;
+            --accent: #f4d999;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            color: var(--ink);
+            background: var(--paper);
+            font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+            line-height: 1.65;
+        }
+
+        h1, h2, h3, p { margin: 0; }
+        a { color: var(--brand); text-underline-offset: .22em; }
+        a:hover { text-decoration-thickness: .14em; }
+        :focus-visible { outline: 3px solid #a65309; outline-offset: 4px; }
+        main:focus { outline: none; }
+
+        .shell {
+            width: min(100% - 2.5rem, 74rem);
+            margin-inline: auto;
+        }
+
+        .skip-link {
+            position: absolute;
+            z-index: 1;
+            inset: .75rem auto auto .75rem;
+            padding: .55rem .9rem;
+            transform: translateY(-200%);
+            background: var(--surface);
+        }
+
+        .skip-link:focus { transform: translateY(0); }
+
+        .site-header {
+            border-bottom: 1px solid var(--line);
+            background: var(--surface);
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: .5rem 2rem;
+            padding-block: 1rem;
+        }
+
+        .brand {
+            font-size: 1.2rem;
+            font-weight: 800;
+            text-decoration: none;
+            letter-spacing: .04em;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .15rem clamp(.75rem, 2.2vw, 1.8rem);
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .nav-links a {
+            display: block;
+            padding-block: .35rem;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover { text-decoration: underline; }
+
+        .hero {
+            color: white;
+            background:
+                radial-gradient(ellipse at right top, #397063 0%, transparent 57%),
+                linear-gradient(115deg, #102e29, #1b493e);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+            gap: clamp(2rem, 6vw, 6rem);
+            align-items: center;
+            padding-block: clamp(2.5rem, 7vw, 6rem);
+        }
+
+        .eyebrow {
+            color: var(--accent);
+            font-weight: 700;
+            letter-spacing: .08em;
+        }
+
+        .hero h1 {
+            margin-block: .45rem .85rem;
+            font-size: clamp(2rem, 5vw, 4rem);
+            font-weight: 800;
+            line-height: 1.15;
+        }
+
+        .hero-copy { max-width: 34em; color: #e0eee5; }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .7rem;
+            margin-top: 1.65rem;
+        }
+
+        .button {
+            display: inline-block;
+            padding: .65rem 1rem;
+            border: 1px solid transparent;
+            border-radius: .45rem;
+            background: var(--accent);
+            color: #263426;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .button:hover { background: #ffe7ae; }
+
+        .button.secondary {
+            border-color: #acc6b8;
+            background: transparent;
+            color: white;
+        }
+
+        .button.secondary:hover { background: #285649; }
+        .hero a:focus-visible, footer a:focus-visible { outline-color: var(--accent); }
+
+        .hero-details {
+            padding: clamp(1.15rem, 3vw, 2rem);
+            border: 1px solid #739a8a;
+            border-radius: .75rem;
+            background: #13352dc9;
+        }
+
+        .hero-details h2 { font-size: 1.15rem; }
+        .hero-details dl { margin: .6rem 0 0; }
+        .hero-details dl div { padding: .7rem 0; border-top: 1px solid #537d6f; }
+        .hero-details dl div:last-child { padding-bottom: 0; }
+        .hero-details dt { color: #d2e5d9; font-size: .875rem; }
+        .hero-details dd { margin: .12rem 0 0; font-weight: 700; }
+
+        .content {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 1.5rem;
+            padding-block: 2rem 3rem;
+        }
+
+        .panel {
+            min-width: 0;
+            padding: clamp(1rem, 3vw, 2.25rem);
+            border: 1px solid var(--line);
+            border-radius: .75rem;
+            background: var(--surface);
+            scroll-margin-top: 1rem;
+        }
+
+        .panel h2 {
+            margin-bottom: .75rem;
+            font-size: clamp(1.35rem, 2.8vw, 1.85rem);
+        }
+
+        .section-copy { color: var(--muted); }
+
+        .discount-banner {
+            margin-top: 1rem;
+            padding: .65rem .85rem;
+            border-left: 3px solid #986430;
+            background: #fbf1de;
+            color: #563917;
+            font-weight: 700;
+        }
+
+        .table-help {
+            margin: 1rem 0 .4rem;
+            color: var(--muted);
+            font-size: .875rem;
+        }
+
+        .course-table-wrapper {
+            overflow-x: auto;
+            border: 1px solid var(--line);
+            border-radius: .5rem;
+        }
+
+        .course-table {
+            width: 100%;
+            min-width: 56rem;
+            border-collapse: collapse;
+            font-size: .93rem;
+        }
+
+        .course-table thead { background: var(--brand); color: white; }
+
+        .course-table th, .course-table td {
+            padding: .75rem .65rem;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        .course-table th { white-space: nowrap; }
+        .course-table td { border-bottom: 1px solid var(--line); }
+        .course-table tr:last-child td { border-bottom: 0; }
+        .course-table tbody tr:nth-child(even) { background: #f5f8f5; }
+        .course-table td:nth-child(3) { width: 40%; }
+
+        .course-type {
+            display: inline-block;
+            padding: .15rem .45rem;
+            border-radius: .3rem;
+            font-size: .8rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .type-tainan { background: #e3f2e6; color: #22543a; }
+        .type-taipei { background: #e6eff7; color: #254c75; }
+        .type-online { background: #faefdb; color: #684119; }
+        .type-hybrid { background: #efe9f5; color: #594270; }
+        .course-name { color: var(--brand); font-weight: 800; }
+        .course-content { margin-top: .2rem; color: var(--muted); font-size: .87rem; }
+        .register-btn { font-weight: 800; white-space: nowrap; }
+
+        .info-list { padding-left: 1.25rem; margin-bottom: 0; }
+        .info-list li + li { margin-top: .55rem; }
+
+        .intro-grid, .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .intro-card, .contact-item {
+            padding: 1rem;
+            border: 1px solid var(--line);
+            border-radius: .5rem;
+            background: #f5f8f5;
+            overflow-wrap: anywhere;
+        }
+
+        .intro-card h3, .contact-item h3, .contact-people h3 {
+            margin-bottom: .3rem;
+            font-size: 1rem;
+        }
+
+        .intro-card p { color: var(--muted); }
+        .contact-people { margin-top: 1.25rem; }
+
+        footer {
+            padding-block: 1.4rem;
+            background: #102e29;
+            color: #dfebe4;
+            font-size: .9rem;
+        }
+
+        footer p + p { margin-top: .25rem; }
+
+        @media (max-width: 44rem) {
+            .shell { width: min(100% - 1.5rem, 74rem); }
+            .hero-grid { grid-template-columns: minmax(0, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">跳至主要內容</a>
+    <header class="site-header">
+        <div class="shell header-inner">
+            <a class="brand" href="#home">統一食安學院</a>
+            <nav aria-label="主要導覽">
+                <ul class="nav-links">
+                    <li><a href="#courses">年度課程</a></li>
+                    <li><a href="#info">報名須知</a></li>
+                    <li><a href="#intro">學院介紹</a></li>
+                    <li><a href="#contact">聯絡我們</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+        <section class="hero" id="home" aria-labelledby="home-title">
+            <div class="shell hero-grid">
+                <div>
+                    <p class="eyebrow">統一食安學院</p>
+                    <h1 id="home-title">2027 食品安全實務課程</h1>
+                    <p class="hero-copy">從食品安全管理、衛生規範到檢驗實務，依工作需求選擇實地、線上或混合課程。</p>
+                    <div class="hero-actions">
+                        <a class="button" href="#courses">查看年度課程</a>
+                        <a class="button secondary" href="#info">閱讀報名須知</a>
+                    </div>
+                </div>
+                <div class="hero-details">
+                    <h2>開課資訊</h2>
+                    <dl>
+                        <div><dt>年度課程</dt><dd>31 堂</dd></div>
+                        <div><dt>上課方式</dt><dd>台南實地、台北實地、線上與混合</dd></div>
+                        <div><dt>報名方式</dt><dd>選擇課程後以 Email 報名</dd></div>
+                    </dl>
+                </div>
+            </div>
+        </section>
+
+        <div class="shell content">
+            <section class="panel" id="courses" aria-labelledby="courses-title">
+                <h2 id="courses-title">2027 年度課程總覽</h2>
+                <p class="section-copy">查看各課程的日期、時數、名額和費用，再選擇要報名的課程。</p>
+                <p class="discount-banner">同公司 2 人以上同行，享九折優惠。感官品評基礎班與進階班合報，每人 5,600 元。</p>
+                <p class="table-help" id="course-table-help">螢幕較窄時，可左右滑動查看完整課程表。</p>
+                <div class="course-table-wrapper" role="region" aria-labelledby="courses-title" aria-describedby="course-table-help" tabindex="0">
+                    <table class="course-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">序號</th>
+                                <th scope="col">類型</th>
+                                <th scope="col">課程名稱</th>
+                                <th scope="col">時數</th>
+                                <th scope="col">人數</th>
+                                <th scope="col">開課日期</th>
+                                <th scope="col">費用(含稅)</th>
+                                <th scope="col">報名</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td><span class="course-type type-tainan">台南實地</span></td>
+                                <td>
+                                    <div class="course-name">品質改善與問題解決 QC 七大手法應用實務(台南班)(核發證書)</div>
+                                    <div class="course-content">全程電腦excel實作演練，涵蓋特性要因圖、柏拉圖、散佈圖、管制圖等七大手法</div>
+                                </td>
+                                <td>2天<br>(12hr)</td>
+                                <td>24人</td>
+                                <td>1/07、1/08</td>
+                                <td>5,800元/人</td>
+                                <td><a href="mailto:foodsafety8565@gmail.com?subject=%E5%A0%B1%E5%90%8D%E8%AA%B2%E7%A8%8B1%EF%BC%9AQC%E4%B8%83%E5%A4%A7%E6%89%8B%E6%B3%95(%E5%8F%B0%E5%8D%97%E7%8F%AD)" class="register-btn">Email 報名</a></td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td><span class="course-type type-hybrid">台南實地+線上</span></td>
+                                <td>
+                                    <div class="course-name">食品工廠過敏原管制與清潔有效性評估實務(核發衛生講習時數6小時與證書)</div>
+                                    <div class="course-content">從法規及國際驗證方案談過敏原管制要求，含清潔程序與有效性評估</div>
+                                </td>
+                                <td>1天<br>(6hr)</td>
+                                <td>35人</td>
+                                <td>1/15</td>
+                                <td>3,000元/人</td>
+                                <td><a href="mailto:foodsafety8565@gmail.com?subject=%E5%A0%B1%E5%90%8D%E8%AA%B2%E7%A8%8B2%EF%BC%9A%E9%81%8E%E6%95%8F%E5%8E%9F%E7%AE%A1%E5%88%B6" class="register-btn">Email 報名</a></td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td><span class="course-type type-online">線上互動</span></td>
+                                <td>
+                                    <div class="course-name">食品工廠儀器校正管理實務培訓班(核發衛生講習時數6小時與證書)</div>
+                                    <div class="course-content">校正管理概念、磅秤校正實務、溫度計校正實務</div>
+                                </td>
+                                <td>1天<br>(6hr)</td>
+                                <td>35人</td>
+                                <td>1/22</td>
+                                <td>3,000元/人</td>
+                                <td><a href="mailto:foodsafety8565@gmail.com?subject=%E5%A0%B1%E5%90%8D%E8%AA%B2%E7%A8%8B3%EF%BC%9A%E5%84%80%E5%99%A8%E6%A0%A1%E6%AD%A3%E7%AE%A1%E7%90%86" class="register-btn">Email 報名</a></td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td><span class="course-type type-taipei">台北實地</span></td>
+                                <td>
+                                    <div class="course-name">品質改善與問題解決 QC 七大手法應用實務(台北班)(核發證書)</div>
+                                    <div class="course-content">全程電腦excel實作演練，涵蓋特性要因圖、柏拉圖、散佈圖、管制圖等七大手法</div>
+                                </td>
+                                <td>2天<br>(12hr)</td>
+                                <td>24人</td>
+                                <td>1/28、1/29</td>
+                                <td>5,800元/人</td>
+                                <td><a href="mailto:foodsafety8565@gmail.com?subject=%E5%A0%B1%E5%90%8D%E8%AA%B2%E7%A8%8B4%EF%BC%9AQC%E4%B8%83%E5%A4%A7%E6%89%8B%E6%B3%95(%E5%8F%B0%E5%8C%97%E7%8F%AD)" class="register-btn">Email 報名</a></td>
+                            </tr>
+                            <tr>
+                                <td>5</td>
+                                <td><span class="course-type type-hybrid">台南實地+線上</span></td>
+                                <td>
+                                    <div class="course-name">新版食品良好衛生規範準則暨常見問題探討(核發衛生講習時數6小時與證書)</div>
+                                    <div class="course-content">新版GHP規範介紹、實務案例研討、常見問題探討</div>
+                                </td>
+                                <td>1天<br>(6hr)</td>
+                                <td>35人</td>
+                                <td>2/19</td>
+                                <td>3,000元/人</td>
+                                <td><a href="mailto:foodsafety8565@gmail.com?subject=%E5%A0%B1%E5%90%8D%E8%AA%B2%E7%A8%8B5%EF%BC%9A%E6%96%B0%E7%89%88GHP" class="register-btn">Email 報名</a></td>
+                            </tr>
+                            <tr>
+                                <td>6</td>
+                                <td><span class="course-type type-hybrid">台南實地+線上</span></td>
+                                <td>
+                                    <div class="course-name">食品廣告法規與網購平台廣告宣傳管理實務(核發證書)</div>
+                                    <div class="course-content">食品、健康食品、網購平台廣告法規及違規案例說明</div>
+                                </td>
+                                <td>半天<br>(3hr)</td>
+                                <td>45人</td>
+                                <td>2/25下午</td>
+                                <td>2,000元/人</td>
+                                <td><a href="mailto:foodsafety8565@gmail.com?subject=%E5%A0%B1%E5%90%8D%E8%AA%B2%E7%A8%8B6%EF%BC%9A%E9%A3%9F%E5%93%81%E5%BB%A3%E5%91%8A%E6%B3%95%E8%A6%8F" class="register-btn">Email 報名</a></td>
+                            </tr>
+                            <tr>
+                                <td>7</td>
+                                <td><span class="course-type type-tainan">台南實地</span></td>
+                                <td>
+                                    <div class="course-name">食品微生物衛生檢驗班(台南上課)(核發證書)</div>
+                                    <div class="course-content">兩天均入標準實驗室實習，含總生菌數、大腸桿菌、格蘭氏染色等檢驗實習</div>
+                                </td>
+                                <td>2天<br>(14hr)</td>
+                                <td>15人</td>
+                                <td>3/09、3/10</td>
+                                <td>6,500元/人</td>
+                                <td><a href="mailto:foodsafety8565@gmail.com?subject=%E5%A0%B1%E5%90%8D%E8%AA%B2%E7%A8%8B7%EF%BC%9A%E5%BE%AE%E7%94%9F%E7%89%A9%E6%AA%A2%E9%A9%97%E7%8F%AD" class="register-btn">Email 報名</a></td>
+                            </tr>
+                            <tr>
+                                <td>8</td>
+                                <td><span class="course-type type-hybrid">台南實地+線上</span></td>
+                                <td>
+                                    <div class="course-name">食品防護與食品詐欺管理實務(核發證書)</div>
+                                    <div class="course-content">食品防護威脅點評估、食品詐欺脆弱性評估、企業實務管理案例</div>
+                                </td>
+                                <td>1天<br>(6hr)</td>
+                                <td>35人</td>
+                                <td>3/12</td>
+                                <td>3,000元/人</td>
+                                <td><a href="mailto:foodsafety8565@gmail.com?subject=%E5%A0%B1%E5%90%8D%E8%AA%B2%E7%A8%8B8%EF%BC%9A%E9%A3%9F%E5%93%81%E9%98%B2%E8%AD%B7%E8%88%87%E8%A9%90%E6%AC%BA" class="register-btn">Email 報名</a></td>
+                            </tr>
+                            <tr>
+                                <td>9</td>
+                                <td><span class="course-type type-online">線上互動</span></td>
+                                <td>
+                                    <div class="course-name">新版(2025) ISO 22002-X 前提方案條文訓練班(核發證書)</div>
+                                    <div class="course-content">ISO 22002:2025架構簡介、ISO 22002-100/1/4條文說明與案例研討</div>
+                                </td>
+                                <td>1天<br>(6hr)</td>
+                                <td>35人</td>
+                                <td>3/17</td>
+                                <td>3,000元/人</td>
+                                <td><a href="mailto:foodsafety8565@gmail.com?subject=%E5%A0%B1%E5%90%8D%E8%AA%B2%E7%A8%8B9%EF%BC%9AISO%2022002-X" class="register-btn">Email 報名</a></td>
+                            </tr>
+                            <tr>
+                                <td>10</td>
+                                <td><span class="course-type type-online">線上互動</span></td>
+                                <td>
+                                    <div class="course-name">新版 FSSC 22000 V.7 額外要求條文訓練班(核發證書)</div>
+                                    <div class="course-content">FSSC 22000 V.7轉版簡介、額外要求條文說明、AI人工智能要求說明</div>
+                                </td>
+                                <td>1天<br>(6hr)</td>
+                                <td>35人</td>
+                                <td>3/26</td>
+                                <td>5,500元/人</td>
+                                <td><a href="mailto:foodsafety8565@gmail.com?subject=%E5%A0%B1%E5%90%8D%E8%AA%B2%E7%A8%8B10%EF%BC%9AFSSC%2022000%20V.7" class="register-btn">Email 報名</a></td>
+                            </tr>
+                            <tr>
+                                <td>11</td>
+                                <td><span class="course-type type-online">線上互動</span></td>
+                                <td>
+                                    <div class="course-name">食品安全管制系統暨GHP內部稽核與改善追蹤實務(核發衛生講習時數6小時與證書)</div>
+                                    <div class="course-content">內部稽核管理、改善追蹤管理、常見問題案例研討</div>
+                                </td>
+                                <td>1天<br>(6hr)</td>
+                                <td>35人</td>
+                                <td>4/16</td>
+                                <td>3,000元/人</td>
+                                <td><a href="mailto:foodsafety8565@gmail.com?subject=%E5%A0%B1%E5%90%8D%E8%AA%B2%E7%A8%8B11%EF%BC%9A%E5%85%A7%E9%83%A8%E7%A8%BD%E6%A0%B8" class="register-btn">Email 報名</a></td>
+                            </tr>
+                            <tr>
+                                <td>12</td>
+                                <td><span class="course-type type-online">線上互動</span></td>
+                                <td>
+                                    <div class="course-name">食品工廠環境監控與管理實務班(核發衛生講習時數6小時與證書)</div>
+                                    <div class="course-content">環境衛生指標菌與病原菌簡介、微生物塗抹技巧、落菌監控、工程取樣技巧</div>
+                                </td>
+                                <td>1天<br>(6hr)</td>
+                                <td>35人</td>
+                                <td>4/21</td>
+                                <td>3,000元/人</td>
+                                <td><a href="mailto:foodsafety8565@gmail.com?subject=%E5%A0%B1%E5%90%8D%E8%AA%B2%E7%A8%8B12%EF%BC%9A%E7%92%B0%E5%A2%83%E7%9B%A3%E6%8E%A7" class="register-btn">Email 報名</a></td>
+                            </tr>
+                            <tr>
+                                <td>13</td>
+                                <td><span class="course-type type-hybrid">台南實地+線上</span></td>
+                                <td>
+                                    <div class="course-name">食品標示管理重點訓練實務(核發衛生講習時數6小時與證書)</div>
+                                    <div class="course-content">食品標示相關法規、營養標示計算、標示宣稱規定、違規案例研討</div>
+                                </td>
+                                <td>1天<br>(6hr)</td>
+                                <td>35人</td>
+                                <td>4/23</td>
+                                <td>3,000元/人</td>
+                                <td><a href="mailto:foodsafety8565@gmail.com?subject=%E5%A0%B1%E5%90%8D%E8%AA%B2%E7%A8%8B13%EF%BC%9A%E9%A3%9F%E5%93%81%E6%A8%99%E7%A4%BA%E7%AE%A1%E7%90%86" class="register-btn">Email 報名</a></td>
+                            </tr>
+                            <tr>
+                                <td>14</td>
+                                <td><span class="course-type type-tainan">台南實地</span></td>
+                                <td>
+                                    <div class="course-name">食品衛生指標菌及病原菌快速檢測班(台南上課)(核發證書)</div>
+                                    <div class="course-content">含生菌數、大腸桿菌、金黃色葡萄球菌、沙門氏菌等快速檢測實習</div>
+                                </td>
+                                <td>1天<br>(7hr)</td>
+                                <td>24人</td>
+                                <td>5/11</td>
+                                <td>3,800元/人</td>
+                                <td><a href="mailto:foodsafety8565@gmail.com?subject=%E5%A0%B1%E5%90%8D%E8%AA%B2%E7%A8%8B14%EF%BC%9A%E5%BF%AB%E9%80%9F%E6%AA%A2%E6%B8%AC%E7%8F%AD" class="register-btn">Email 報名</a></td>
+                            </tr>
+                            <tr>
+                                <td>15</td>
+                                <td><span class="course-type type-online">線上互動</span></td>
+                                <td>
+                                    <div class="course-name">病媒防治管理實務(核發衛生講習時數6小時與證書)</div>
+                                    <div class="course-content">病媒防治法規、三不三環管理、IPM綜合病媒管理技術、廠商管理</div>
+                                </td>
+                                <td>1天<br>(6hr)</td>
+                                <td>35人</td>
+                                <td>5/14</td>
+                                <td>3,000元/人</td>
+                                <td><a href="mailto:foodsafety8565@gmail.com?subject=%E5%A0%B1%E5%90%8D%E8%AA%B2%E7%A8%8B15%EF%BC%9A%E7%97%85%E5%AA%92%E9%98%B2%E6%B2%BB" class="register-btn">Email 報名</a></td>
+                            </tr>
+                            <tr>
+                                <td>16</td>
+                                <td><span class="course-type type-hybrid">台南實地+線上</span></td>
+                                <td>
+                                    <div class="course-name">食品工廠動線設計實戰：從區域劃分到四流管理(核發衛生講習時數與證書)</div>
+                                    <div class="course-content">區域劃分、清潔度區隔、人物氣水四流動線設計、常見稽核缺失研討</div>
+                                </td>
+                                <td>1天<br>(6hr)</td>
+                                <td>35人</td>
+                                <td>5/19</td>
+                                <td>3,000元/人</td>
+                                <td><a href="mailto:foodsafety8565@gmail.com?subject=%E5%A0%B1%E5%90%8D%E8%AA%B2%E7%A8%8B16%EF%BC%9A%E5%8B%95%E7%B7%9A%E8%A8%AD%E8%A8%88%E5%AF%A6%E6%88%B0" class="register-btn">Email 報名</a></td>
+                            </tr>
+                            <tr>
+                                <td>17</td>
+                                <td><span class="course-type type-tainan">台南實地</span></td>
+                                <td>
+                                    <div class="course-name">研發如何和行銷業務一起說品牌故事(核發證書)</div>
+                                    <div class="course-content">品牌價值協作、品牌故事打造、目標客群分析、品牌溝通策略、實戰案例解析</div>
+                                </td>
+                                <td>1天<br>(6hr)</td>
+                                <td>35人</td>
+                                <td>5/28</td>
+                                <td>3,300元/人</td>
+                                <td><a href="mailto:foodsafety8565@gmail.com?subject=%E5%A0%B1%E5%90%8D%E8%AA%B2%E7%A8%8B17%EF%BC%9A%E5%93%81%E7%89%8C%E6%95%85%E4%BA%8B" class="register-btn">Email 報名</a></td>
+                            </tr>
+                            <tr>
+                                <td>18</td>
+                                <td><span class="course-type type-online">線上互動</span></td>
+                                <td>
+                                    <div class="course-name">食品工廠清潔劑與消毒劑管理實務班(核發衛生講習時數6小時與證書)</div>
+                                    <div class="course-content">清潔劑與消毒劑原理、選用原則、使用管理、效果驗證、常見問題案例</div>
+                                </td>
+                                <td>1天<br>(6hr)</td>
+                                <td>35人</td>
+                                <td>6/04</td>
+                                <td>3,000元/人</td>
+                                <td><a href="mailto:foodsafety8565@gmail.com?subject=%E5%A0%B1%E5%90%8D%E8%AA%B2%E7%A8%8B18%EF%BC%9A%E6%B8%85%E6%BD%94%E5%8A%91%E6%B6%88%E6%AF%92%E5%8A%91%E7%AE%A1%E7%90%86" class="register-btn">Email 報名</a></td>
+                            </tr>
+                            <tr>
+                                <td>19</td>
+                                <td><span class="course-type type-tainan">台南實地</span></td>
+                                <td>
+                                    <div class="course-name">食品業水活性檢測原理與實務班(台南班)(核發證書)</div>
+                                    <div class="course-content">水活性原理、檢測方法、儀器操作實習、管理應用、常見問題解析</div>
+                                </td>
+                                <td>1天<br>(6hr)</td>
+                                <td>24人</td>
+                                <td>6/08</td>
+                                <td>3,500元/人</td>
+                                <td><a href="mailto:foodsafety8565@gmail.com?subject=%E5%A0%B1%E5%90%8D%E8%AA%B2%E7%A8%8B19%EF%BC%9A%E6%B0%B4%E6%B4%BB%E6%80%A7%E6%AA%A2%E6%B8%AC(%E5%8F%B0%E5%8D%97)" class="register-btn">Email 報名</a></td>
+                            </tr>
+                            <tr>
+                                <td>20</td>
+                                <td><span class="course-type type-taipei">台北實地</span></td>
+                                <td>
+                                    <div class="course-name">食品業水活性檢測原理與實務班(台北班)(核發證書)</div>
+                                    <div class="course-content">水活性原理、檢測方法、儀器操作實習、管理應用、常見問題解析</div>
+                                </td>
+                                <td>1天<br>(6hr)</td>
+                                <td>24人</td>
+                                <td>6/13</td>
+                                <td>3,500元/人</td>
+                                <td><a href="mailto:foodsafety8565@gmail.com?subject=%E5%A0%B1%E5%90%8D%E8%AA%B2%E7%A8%8B20%EF%BC%9A%E6%B0%B4%E6%B4%BB%E6%80%A7%E6%AA%A2%E6%B8%AC(%E5%8F%B0%E5%8C%97)" class="register-btn">Email 報名</a></td>
+                            </tr>
+                            <tr>
+                                <td>21</td>
+                                <td><span class="course-type type-online">線上互動</span></td>
+                                <td>
+                                    <div class="course-name">食品工廠害蟲鑑別與分析管理實務班(核發衛生講習時數6小時與證書)</div>
+                                    <div class="course-content">常見害蟲生態特性、鑑別技巧、異物分析、管理對策、案例研討</div>
+                                </td>
+                                <td>1天<br>(6hr)</td>
+                                <td>35人</td>
+                                <td>6/18</td>
+                                <td>3,000元/人</td>
+                                <td><a href="mailto:foodsafety8565@gmail.com?subject=%E5%A0%B1%E5%90%8D%E8%AA%B2%E7%A8%8B21%EF%BC%9A%E5%AE%B3%E8%9F%B2%E9%91%91%E5%88%A5%E5%88%86%E6%9E%90" class="register-btn">Email 報名</a></td>
+                            </tr>
+                            <tr>
+                                <td>22</td>
+                                <td><span class="course-type type-taipei">台北實地</span></td>
+                                <td>
+                                    <div class="course-name">顧客抱怨處理與溝通技巧實務班(核發證書)</div>
+                                    <div class="course-content">顧客抱怨處理原則、賠償法規、電話處理技巧、拜訪溝通、客訴分析</div>
+                                </td>
+                                <td>1天<br>(6hr)</td>
+                                <td>30人</td>
+                                <td>6/25</td>
+                                <td>3,000元/人</td>
+                                <td><a href="mailto:foodsafety8565@gmail.com?subject=%E5%A0%B1%E5%90%8D%E8%AA%B2%E7%A8%8B22%EF%BC%9A%E9%A1%A7%E5%AE%A2%E6%8A%B1%E6%80%A8%E8%99%95%E7%90%86" class="register-btn">Email 報名</a></td>
+                            </tr>
+                            <tr>
+                                <td>23</td>
+                                <td><span class="course-type type-online">線上互動</span></td>
+                                <td>
+                                    <div class="course-name">倉儲運輸衛生與食安管理訓練實務(核發衛生講習時數3小時與證書)</div>
+                                    <div class="course-content">物流業食安法規、倉儲運輸衛生管理、低溫物流管理</div>
+                                </td>
+                                <td>半天<br>(3hr)</td>
+                                <td>45人</td>
+                                <td>7/09<br>09:00~12:00</td>
+                                <td>1,500元/人</td>
+                                <td><a href="mailto:foodsafety8565@gmail.com?subject=%E5%A0%B1%E5%90%8D%E8%AA%B2%E7%A8%8B23%EF%BC%9A%E5%80%89%E5%84%B2%E9%81%8B%E8%BC%B8%E7%AE%A1%E7%90%86" class="register-btn">Email 報名</a></td>
+                            </tr>
+                            <tr>
+                                <td>24</td>
+                                <td><span class="course-type type-online">線上互動</span></td>
+                                <td>
+                                    <div class="course-name">食品工廠儀器校正管理實務培訓班(核發衛生講習時數6小時與證書)</div>
+                                    <div class="course-content">校正管理概念、磅秤校正實務、溫度計校正實務</div>
+                                </td>
+                                <td>1天<br>(6hr)</td>
+                                <td>35人</td>
+                                <td>7/21</td>
+                                <td>3,000元/人</td>
+                                <td><a href="mailto:foodsafety8565@gmail.com?subject=%E5%A0%B1%E5%90%8D%E8%AA%B2%E7%A8%8B24%EF%BC%9A%E5%84%80%E5%99%A8%E6%A0%A1%E6%AD%A3%E7%AE%A1%E7%90%86" class="register-btn">Email 報名</a></td>
+                            </tr>
+                            <tr>
+                                <td>25</td>
+                                <td><span class="course-type type-tainan">台南實地</span></td>
+                                <td>
+                                    <div class="course-name">研發品保品質統計分析與改善實務(台南班)(核發證書)</div>
+                                    <div class="course-content">全程電腦excel實作：檢驗能力比對、方法相關性分析、規格制定統計手法</div>
+                                </td>
+                                <td>1天<br>(6hr)</td>
+                                <td>24人</td>
+                                <td>8/06</td>
+                                <td>3,000元/人</td>
+                                <td><a href="mailto:foodsafety8565@gmail.com?subject=%E5%A0%B1%E5%90%8D%E8%AA%B2%E7%A8%8B25%EF%BC%9A%E5%93%81%E8%B3%AA%E7%B5%B1%E8%A8%88%E5%88%86%E6%9E%90(%E5%8F%B0%E5%8D%97)" class="register-btn">Email 報名</a></td>
+                            </tr>
+                            <tr>
+                                <td>26</td>
+                                <td><span class="course-type type-taipei">台北實地</span></td>
+                                <td>
+                                    <div class="course-name">研發品保品質統計分析與改善實務(台北班)(核發證書)</div>
+                                    <div class="course-content">全程電腦excel實作：檢驗能力比對、方法相關性分析、規格制定統計手法</div>
+                                </td>
+                                <td>1天<br>(6hr)</td>
+                                <td>24人</td>
+                                <td>8/10</td>
+                                <td>3,000元/人</td>
+                                <td><a href="mailto:foodsafety8565@gmail.com?subject=%E5%A0%B1%E5%90%8D%E8%AA%B2%E7%A8%8B26%EF%BC%9A%E5%93%81%E8%B3%AA%E7%B5%B1%E8%A8%88%E5%88%86%E6%9E%90(%E5%8F%B0%E5%8C%97)" class="register-btn">Email 報名</a></td>
+                            </tr>
+                            <tr>
+                                <td>27</td>
+                                <td><span class="course-type type-tainan">台南實地</span></td>
+                                <td>
+                                    <div class="course-name">感官品評[基礎班]-品評概論、品評員能力篩選與訓練(核發證書)</div>
+                                    <div class="course-content">品評概論、生理理論、品評員能力篩選與訓練、感官識別能力</div>
+                                </td>
+                                <td>1天<br>(6hr)</td>
+                                <td>24人</td>
+                                <td>8/19</td>
+                                <td>3,000元/人<br>(基礎+進階<br>合併優惠<br>5,600元/人)</td>
+                                <td><a href="mailto:foodsafety8565@gmail.com?subject=%E5%A0%B1%E5%90%8D%E8%AA%B2%E7%A8%8B27%EF%BC%9A%E6%84%9F%E5%AE%98%E5%93%81%E8%A9%95%E5%9F%BA%E7%A4%8E%E7%8F%AD" class="register-btn">Email 報名</a></td>
+                            </tr>
+                            <tr>
+                                <td>28</td>
+                                <td><span class="course-type type-tainan">台南實地</span></td>
+                                <td>
+                                    <div class="course-name">感官品評[進階班]-定性與定量分析、食品工廠品評機制建置(核發證書)</div>
+                                    <div class="course-content">品評方法與統計、三角試驗法、配對比較法、描述性分析、品評機制建置</div>
+                                </td>
+                                <td>1天<br>(6hr)</td>
+                                <td>24人</td>
+                                <td>8/20</td>
+                                <td>3,000元/人<br>(基礎+進階<br>合併優惠<br>5,600元/人)</td>
+                                <td><a href="mailto:foodsafety8565@gmail.com?subject=%E5%A0%B1%E5%90%8D%E8%AA%B2%E7%A8%8B28%EF%BC%9A%E6%84%9F%E5%AE%98%E5%93%81%E8%A9%95%E9%80%B2%E9%9A%8E%E7%8F%AD" class="register-btn">Email 報名</a></td>
+                            </tr>
+                            <tr>
+                                <td>29</td>
+                                <td><span class="course-type type-tainan">台南實地</span></td>
+                                <td>
+                                    <div class="course-name">食品工廠損耗與浪費管理實務(核發證書)</div>
+                                    <div class="course-content">降低損耗與浪費國際趨勢、六大Loss改善手法、七大浪費改善應用</div>
+                                </td>
+                                <td>1天<br>(6hr)</td>
+                                <td>24人</td>
+                                <td>9/07</td>
+                                <td>3,000元/人</td>
+                                <td><a href="mailto:foodsafety8565@gmail.com?subject=%E5%A0%B1%E5%90%8D%E8%AA%B2%E7%A8%8B29%EF%BC%9A%E6%90%8D%E8%80%97%E8%88%87%E6%B5%AA%E8%B2%BB%E7%AE%A1%E7%90%86" class="register-btn">Email 報名</a></td>
+                            </tr>
+                            <tr>
+                                <td>30</td>
+                                <td><span class="course-type type-hybrid">台南實地+線上</span></td>
+                                <td>
+                                    <div class="course-name">食品原物料與成品抽樣統計與應用實務(核發證書)</div>
+                                    <div class="course-content">抽樣檢驗概論、計數值抽樣計畫、計量值抽樣計畫、企業應用案例</div>
+                                </td>
+                                <td>1天<br>(6hr)</td>
+                                <td>35人</td>
+                                <td>9/22</td>
+                                <td>3,000元/人</td>
+                                <td><a href="mailto:foodsafety8565@gmail.com?subject=%E5%A0%B1%E5%90%8D%E8%AA%B2%E7%A8%8B30%EF%BC%9A%E6%8A%BD%E6%A8%A3%E7%B5%B1%E8%A8%88" class="register-btn">Email 報名</a></td>
+                            </tr>
+                            <tr>
+                                <td>31</td>
+                                <td><span class="course-type type-hybrid">台南實地+線上</span></td>
+                                <td>
+                                    <div class="course-name">非追不可-追溯追蹤及電子申報平台作業研討實務(核發衛生講習時數6小時與證書)</div>
+                                    <div class="course-content">追溯追蹤規範、電子申報平台作業方式、常見問題探討</div>
+                                </td>
+                                <td>1天<br>(6hr)</td>
+                                <td>35人</td>
+                                <td>10/20</td>
+                                <td>3,000元/人</td>
+                                <td><a href="mailto:foodsafety8565@gmail.com?subject=%E5%A0%B1%E5%90%8D%E8%AA%B2%E7%A8%8B31%EF%BC%9A%E8%BF%BD%E6%BA%AF%E8%BF%BD%E8%B9%A4%E9%9B%BB%E5%AD%90%E7%94%B3%E5%A0%B1" class="register-btn">Email 報名</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="panel" id="info" aria-labelledby="info-title">
+                <h2 id="info-title">報名須知</h2>
+                <ul class="info-list">
+                    <li><strong>招生對象：</strong>食品業從業人員、餐飲業管理者、品保品管人員、研發人員、對食品安全有興趣者</li>
+                    <li><strong>上課地點：</strong>
+                        <br>• 台南實地：台南市永康區中正路301號
+                        <br>• 台北實地：台北市松山區南京東路四段126號9F
+                        <br>• 線上課程：使用Microsoft Teams線上授課系統
+                    </li>
+                    <li><strong>報名方式：</strong>點擊課程表中的「Email 報名」，開啟電子郵件程式後寄出報名信。也可直接來電或來信洽詢。</li>
+                    <li><strong>報名優惠：</strong>同公司2人以上同行，享九折優惠</li>
+                    <li><strong>繳費方式：</strong>於開課前一個月收到繳費通知後，依指示匯款</li>
+                    <li><strong>退費機制：</strong>開課四日前來電取消課程者，退還所繳費用全額(匯費由提出取消方負擔)或可申請展延報名其他課程一次</li>
+                    <li><strong>注意事項：</strong>如該班招生未達50%，主辦單位保留調整延後或通知取消之權利</li>
+                    <li><strong>衛生講習訓練機構：</strong>南臺科技大學｜協辦單位：統一食安中心食安學院</li>
+                </ul>
+            </section>
+
+            <section class="panel" id="intro" aria-labelledby="intro-title">
+                <h2 id="intro-title">學院介紹</h2>
+                <p class="section-copy">
+                    統一食安學院致力於提供最專業、最完整的食品安全教育訓練課程，幫助從業人員建立正確的食品安全觀念與實務操作能力。
+                </p>
+                <div class="intro-grid">
+                    <div class="intro-card">
+                        <h3>專業師資</h3>
+                        <p>邀請業界專家、學界教授、主管機關講師及統一企業資深部門主管共同授課，結合理論與實務。</p>
+                    </div>
+                    <div class="intro-card">
+                        <h3>課程領域</h3>
+                        <p>涵蓋食品安全管理、HACCP、ISO 22000、FSSC 22000、微生物檢驗、品質管理等31堂專業課程。</p>
+                    </div>
+                    <div class="intro-card">
+                        <h3>證書與講習時數</h3>
+                        <p>證書與衛生講習時數依各課程標示辦理。</p>
+                    </div>
+                    <div class="intro-card">
+                        <h3>上課方式</h3>
+                        <p>提供實地上課、線上互動、混合模式等多種上課方式，台南、台北均設有教學中心。</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel" id="contact" aria-labelledby="contact-title">
+                <h2 id="contact-title">聯絡我們</h2>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <h3>地址</h3>
+                        <p>台南市永康區中正路301號</p>
+                    </div>
+                    <div class="contact-item">
+                        <h3>電話</h3>
+                        <p><a href="tel:+88662536789">06-2536789</a></p>
+                    </div>
+                    <div class="contact-item">
+                        <h3>傳真</h3>
+                        <p>06-2438906</p>
+                    </div>
+                    <div class="contact-item">
+                        <h3>電子信箱</h3>
+                        <p><a href="mailto:foodsafety8565@gmail.com">foodsafety8565@gmail.com</a></p>
+                    </div>
+                </div>
+                <div class="contact-people">
+                    <h3>聯絡窗口</h3>
+                    <p>蘇裕峰先生（分機 8573）、林佩怡小姐（分機 8579）、林振傑先生（分機 8565）、林美吟小姐（分機 8570）</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="shell">
+            <p>&copy; 2027 統一食安學院 Uni-President Food Safety Academy. All Rights Reserved.</p>
+            <p>衛生講習訓練機構：南臺科技大學｜協辦單位：統一食安中心食安學院</p>
+        </div>
+    </footer>
+</body>
+</html>
