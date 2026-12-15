@@ -1,4 +1,4 @@
-name: 更新課程報名連結
+name: 部署課程網站
 
 on:
   push:
@@ -7,15 +7,6 @@ on:
       - index.html
       - .github/workflows/registration-pages.yml
   workflow_dispatch:
-    inputs:
-      course_number:
-        description: "課程表的序號（1–31）。留空可重新發布目前網頁。"
-        type: string
-        required: false
-      registration_url:
-        description: "公開的 HTTPS 報名網址。選了課程但將網址留空，會恢復 Email 報名。"
-        type: string
-        required: false
 
 concurrency:
   group: registration-pages
@@ -26,78 +17,15 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: read
     steps:
       - uses: actions/checkout@v6
         with:
           ref: main
-
-      - name: Update and validate the selected course
-        shell: pwsh
-        env:
-          COURSE_NUMBER: ${{ inputs.course_number }}
-          REGISTRATION_URL: ${{ inputs.registration_url }}
-        run: |
-          $ErrorActionPreference = 'Stop'
-          $course = ([string]$env:COURSE_NUMBER).Trim()
-          $url = ([string]$env:REGISTRATION_URL).Trim()
-          if (-not $course) {
-              if ($url) { throw 'Enter a course number when supplying a registration URL.' }
-              exit 0
-          }
-          if ($course -cnotmatch '^(?:[1-9]|[12][0-9]|3[01])$') {
-              throw 'Course number must be between 1 and 31.'
-          }
-          if ($url) {
-              $parsed = $null
-              if ($url -notmatch '^https://' -or $url -match '[\s\x00-\x1f\x7f\\<>"]' -or
-                  -not [Uri]::TryCreate($url, [UriKind]::Absolute, [ref]$parsed) -or
-                  -not $parsed.Host -or $parsed.UserInfo) {
-                  throw 'Enter a valid HTTPS registration URL without credentials.'
-              }
-          }
-
-          $path = Join-Path (Get-Location) 'index.html'
-          $html = [IO.File]::ReadAllText($path)
-          $rows = [regex]::Matches($html, "(?s)<tr>\s*<td>\s*$course\s*</td>.*?</tr>")
-          if ($rows.Count -ne 1) { throw 'Expected exactly one row for the selected course.' }
-          $row = $rows[0]
-          $links = [regex]::Matches($row.Value, '<a href="([^"]+)" class="register-btn"(?: data-email-href="(mailto:[^"]+)")?>(?:Email 報名|立即報名)</a>')
-          if ($links.Count -ne 1) { throw 'Expected exactly one registration link in the selected row.' }
-          $link = $links[0]
-          $email = $link.Groups[2].Value
-          if (-not $email) { $email = $link.Groups[1].Value }
-          if ($email -notmatch '^mailto:') { throw 'The original Email registration link is missing.' }
-
-          $newLink = if ($url) {
-              '<a href="{0}" class="register-btn" data-email-href="{1}">立即報名</a>' -f [Net.WebUtility]::HtmlEncode($url), $email
-          } else {
-              '<a href="{0}" class="register-btn">Email 報名</a>' -f $email
-          }
-          if ($newLink -cne $link.Value) {
-              $offset = $row.Index + $link.Index
-              $html = $html.Remove($offset, $link.Length).Insert($offset, $newLink)
-              [IO.File]::WriteAllText($path, $html)
-          }
-
-      - name: Save the change to main
-        if: github.event_name == 'workflow_dispatch' && inputs.course_number != ''
-        shell: bash
-        run: |
-          if git diff --quiet -- index.html; then
-            exit 0
-          fi
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- index.html
-          git commit -m 'Update course registration link'
-          git push origin HEAD:main
-
       - name: Package the public website
         run: |
           mkdir _site
           cp index.html _site/index.html
-
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
