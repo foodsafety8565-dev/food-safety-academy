@@ -8,13 +8,20 @@
     <style>
         :root {
             color-scheme: light;
-            --ink: #18302b;
-            --muted: #485e54;
-            --brand: #194b40;
-            --line: #d8e3db;
-            --surface: #fff;
-            --paper: #f4f7f2;
-            --accent: #f4d999;
+            --ink: #272749;
+            --muted: #52566d;
+            --brand: #49487a;
+            --accent: #4e568b;
+            --line: #e0def1;
+            --surface: #fdfcff;
+            --paper: #faf8fc;
+            --lavender: #eeeaf9;
+            --plum: #805479;
+            --plum-dark: #663c60;
+            --rose: #784965;
+            --rose-line: #e8d2e0;
+            --rose-wash: #f9ebf3;
+            --font: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
         }
 
         *, *::before, *::after { box-sizing: border-box; }
@@ -22,36 +29,33 @@
         body {
             margin: 0;
             color: var(--ink);
-            background: var(--paper);
-            font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
-            line-height: 1.65;
+            background: radial-gradient(circle, #66578b11 .48px, transparent .7px) 0 0 / 7px 7px, var(--paper);
+            font-family: var(--font);
+            line-height: 1.72;
         }
 
         h1, h2, h3, p { margin: 0; }
+        button, input, select, textarea { font: inherit; }
         a { color: var(--brand); text-underline-offset: .22em; }
-        a:hover { text-decoration-thickness: .14em; }
-        :focus-visible { outline: 3px solid #a65309; outline-offset: 4px; }
+        a:hover { text-decoration-thickness: .13em; }
+        :focus-visible { outline: 3px solid #6255a0; outline-offset: 4px; }
         main:focus { outline: none; }
-
-        .shell {
-            width: min(100% - 2.5rem, 74rem);
-            margin-inline: auto;
-        }
+        .shell { width: min(100% - 3rem, 74rem); margin-inline: auto; }
 
         .skip-link {
             position: absolute;
-            z-index: 1;
-            inset: .75rem auto auto .75rem;
+            z-index: 2;
+            inset: .6rem auto auto .75rem;
             padding: .55rem .9rem;
             transform: translateY(-200%);
             background: var(--surface);
         }
 
         .skip-link:focus { transform: translateY(0); }
-
         .site-header {
-            border-bottom: 1px solid var(--line);
-            background: var(--surface);
+            border-top: 3px solid #bab7e5;
+            border-bottom: 1px solid #e8e4f3;
+            background: #fefbff;
         }
 
         .header-inner {
@@ -59,150 +63,306 @@
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
-            gap: .5rem 2rem;
-            padding-block: 1rem;
+            gap: .55rem 2rem;
+            padding-block: .9rem;
         }
 
         .brand {
-            font-size: 1.2rem;
-            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            gap: .72rem;
+            font-size: 1.27rem;
+            font-weight: 700;
+            letter-spacing: .065em;
+            color: var(--ink);
             text-decoration: none;
-            letter-spacing: .04em;
+        }
+
+        .brand::before {
+            content: "";
+            width: 1.65rem;
+            aspect-ratio: 1;
+            flex: none;
+            border-radius: 62% 41% 57% 37%;
+            background: #e6e9fa url("academy-watercolor-blue-violet-pink.png") center / cover no-repeat;
+            border: 1px solid #bcb5df;
+            transform: rotate(-15deg);
         }
 
         .nav-links {
             display: flex;
+            align-items: center;
             flex-wrap: wrap;
-            gap: .15rem clamp(.75rem, 2.2vw, 1.8rem);
+            gap: .15rem clamp(.65rem, 2.2vw, 1.45rem);
             list-style: none;
-            padding: 0;
             margin: 0;
+            padding: 0;
         }
 
         .nav-links a {
             display: block;
-            padding-block: .35rem;
+            padding-block: .43rem;
+            color: var(--ink);
+            font-size: .94rem;
             font-weight: 700;
             text-decoration: none;
         }
 
-        .nav-links a:hover { text-decoration: underline; }
+        .nav-links a:hover { color: var(--accent); text-decoration: underline; }
+
+        .nav-links a[href$="/admin"] {
+            padding-inline: .72rem;
+            border: 1px solid #e4c7da;
+            border-radius: .4rem;
+            background: #faedf5;
+            color: #6f3d5f;
+        }
+
+        .campaign-banner {
+            position: relative;
+            isolation: isolate;
+            display: grid;
+            grid-template-rows: minmax(0, 1fr) auto;
+            height: clamp(8rem, 15vw, 13.7rem);
+            margin-block: 1.2rem 0;
+            padding: .3rem;
+            overflow: hidden;
+            border: 1px solid #e4dff0;
+            border-radius: .75rem;
+            background: #fefbff;
+            box-shadow: 0 .65rem 2rem #69584c12;
+        }
+
+        .banner-stage {
+            position: relative;
+            overflow: hidden;
+            border-radius: .43rem;
+            background: #f4f0fa;
+        }
+
+        .banner-slide {
+            position: absolute;
+            inset: 0;
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            visibility: hidden;
+            opacity: 0;
+        }
+
+        .banner-slide.is-current {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .banner-slide { transition: opacity .35s ease, visibility 0s .35s; }
+            .banner-slide.is-current { transition-delay: 0s; }
+        }
+
+        .banner-controls:not([hidden]) {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: .45rem;
+            padding: .25rem .15rem 0;
+        }
+
+        .banner-controls button {
+            min-height: 2.45rem;
+            padding: .28rem .65rem;
+            border: 1px solid var(--line);
+            border-radius: .4rem;
+            background: var(--surface);
+            color: var(--brand);
+            cursor: pointer;
+        }
+
+        .banner-controls button:hover { background: var(--lavender); }
+        .banner-position { color: var(--muted); min-width: 3.2rem; text-align: center; }
+
+        .banner-zoom:not([hidden]) {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: flex-start;
+            justify-content: flex-end;
+            padding: .55rem;
+            border: 0;
+            background: transparent;
+            color: var(--brand);
+            cursor: zoom-in;
+        }
+
+        .banner-zoom:focus-visible { outline-offset: -4px; }
+        .banner-zoom span, .banner-dialog-close {
+            padding: .27rem .65rem;
+            border: 1px solid var(--line);
+            border-radius: .4rem;
+            background: var(--surface);
+            color: var(--brand);
+        }
+
+        .banner-dialog {
+            max-width: min(96vw, 96rem);
+            max-height: 94vh;
+            padding: .6rem;
+            border: 1px solid var(--line);
+            border-radius: .65rem;
+            background: var(--surface);
+        }
+
+        .banner-dialog::backdrop { background: #272749c9; }
+        .banner-dialog-actions { display: flex; justify-content: flex-end; margin-bottom: .45rem; }
+        .banner-dialog-close { cursor: pointer; }
+        .banner-dialog img {
+            display: block;
+            max-width: 100%;
+            max-height: calc(94vh - 4.25rem);
+            height: auto;
+            object-fit: contain;
+        }
 
         .hero {
-            color: white;
-            background:
-                radial-gradient(ellipse at right top, #397063 0%, transparent 57%),
-                linear-gradient(115deg, #102e29, #1b493e);
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            margin-top: .8rem;
+            border-bottom: 1px solid #e7e1f4;
+            background: linear-gradient(124deg, #faf7ff86 5%, #eee7fa80 60%, #f9eaf590);
         }
 
         .hero-grid {
             display: grid;
             grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-            gap: clamp(2rem, 6vw, 6rem);
             align-items: center;
-            padding-block: clamp(2.5rem, 7vw, 6rem);
+            gap: clamp(2rem, 7vw, 5rem);
+            padding-block: clamp(2.5rem, 5.2vw, 4.25rem);
         }
 
-        .eyebrow {
-            color: var(--accent);
+        .hero-subtitle {
+            display: flex;
+            align-items: center;
+            gap: .65rem;
+            color: #4d4b7d;
             font-weight: 700;
-            letter-spacing: .08em;
+            font-size: clamp(1.1rem, 2.4vw, 1.45rem);
+            line-height: 1.4;
+            margin-bottom: .85rem;
+            letter-spacing: .04em;
+        }
+
+        .hero-subtitle::before {
+            content: "";
+            width: 1.85rem;
+            flex-shrink: 0;
+            height: .23rem;
+            border-radius: 64% 45% 55% 72%;
+            background: #9986c4;
         }
 
         .hero h1 {
-            margin-block: .45rem .85rem;
-            font-size: clamp(2rem, 5vw, 4rem);
+            margin-bottom: .55rem;
+            font-size: clamp(2.5rem, 5.5vw, 5rem);
             font-weight: 800;
             line-height: 1.15;
+            letter-spacing: .025em;
         }
 
-        .hero-copy { max-width: 34em; color: #e0eee5; }
+        .hero-copy { max-width: 40em; color: var(--muted); }
 
         .hero-actions {
             display: flex;
             flex-wrap: wrap;
-            gap: .7rem;
-            margin-top: 1.65rem;
+            gap: .65rem;
+            margin-top: 1.35rem;
         }
 
         .button {
             display: inline-block;
-            padding: .65rem 1rem;
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            padding: .68rem 1.03rem;
             border: 1px solid transparent;
             border-radius: .45rem;
-            background: var(--accent);
-            color: #263426;
-            font-weight: 800;
+            background: #545385;
+            color: #fffefb;
+            font-weight: 700;
             text-decoration: none;
         }
 
-        .button:hover { background: #ffe7ae; }
+        .button:hover {
+            background: #433e72;
+        }
 
         .button.secondary {
-            border-color: #acc6b8;
-            background: transparent;
-            color: white;
+            border-color: #b7add9;
+            background: #fffaffdb;
+            color: #444173;
         }
 
-        .button.secondary:hover { background: #285649; }
-        .hero a:focus-visible, footer a:focus-visible { outline-color: var(--accent); }
+        .button.secondary:hover {
+            background: var(--lavender);
+        }
 
         .hero-details {
-            padding: clamp(1.15rem, 3vw, 2rem);
-            border: 1px solid #739a8a;
-            border-radius: .75rem;
-            background: #13352dc9;
+            padding: clamp(1.1rem, 2.6vw, 1.55rem);
+            border: 1px solid #e1daf0;
+            border-radius: .65rem;
+            background: #fffcffe8;
+            box-shadow: 0 .6rem 1.7rem #60568e14;
         }
 
-        .hero-details h2 { font-size: 1.15rem; }
-        .hero-details dl { margin: .6rem 0 0; }
-        .hero-details dl div { padding: .7rem 0; border-top: 1px solid #537d6f; }
+        .hero-details h2 { color: var(--brand); font-size: 1.1rem; }
+        .hero-details dl { margin: .45rem 0 0; }
+        .hero-details dl div { padding: .55rem 0; border-top: 1px solid var(--line); }
         .hero-details dl div:last-child { padding-bottom: 0; }
-        .hero-details dt { color: #d2e5d9; font-size: .875rem; }
+        .hero-details dt { color: var(--muted); font-size: .875rem; }
         .hero-details dd { margin: .12rem 0 0; font-weight: 700; }
 
         .content {
             display: grid;
             grid-template-columns: minmax(0, 1fr);
-            gap: 1.5rem;
-            padding-block: 2rem 3rem;
+            gap: 1.65rem;
+            padding-block: 1.65rem 3.5rem;
         }
 
         .panel {
             min-width: 0;
-            padding: clamp(1rem, 3vw, 2.25rem);
+            padding: clamp(1.15rem, 4.1vw, 2.9rem);
             border: 1px solid var(--line);
             border-radius: .75rem;
             background: var(--surface);
-            scroll-margin-top: 1rem;
+            scroll-margin-top: 1.2rem;
         }
 
         .panel h2 {
-            margin-bottom: .75rem;
-            font-size: clamp(1.35rem, 2.8vw, 1.85rem);
+            margin-bottom: .7rem;
+            font-size: clamp(1.35rem, 2.8vw, 1.9rem);
+            line-height: 1.35;
         }
 
-        .section-copy { color: var(--muted); }
+        .section-copy, .table-help, .intro-card p { color: var(--muted); }
 
         .discount-banner {
             margin-top: 1rem;
-            padding: .65rem .85rem;
-            border-left: 3px solid #986430;
-            background: #fbf1de;
-            color: #563917;
+            padding: .78rem .92rem;
+            border-left: 3px solid #b77ca8;
+            border-radius: .12rem .42rem .42rem .12rem;
+            background: linear-gradient(104deg, #f6e4f1, #f6edf9);
+            color: #613b58;
             font-weight: 700;
         }
 
-        .table-help {
-            margin: 1rem 0 .4rem;
-            color: var(--muted);
-            font-size: .875rem;
-        }
+        .table-help { margin: 1rem 0 .42rem; font-size: .875rem; }
 
         .course-table-wrapper {
             overflow-x: auto;
             border: 1px solid var(--line);
-            border-radius: .5rem;
+            border-radius: .36rem;
         }
 
         .course-table {
@@ -212,34 +372,48 @@
             font-size: .93rem;
         }
 
-        .course-table thead { background: var(--brand); color: white; }
-
-        .course-table th, .course-table td {
-            padding: .75rem .65rem;
-            text-align: left;
-            vertical-align: top;
+        .course-table thead {
+            background: linear-gradient(95deg, #434879, #645487);
+            color: #fffdf7;
         }
-
+        .course-table th, .course-table td { padding: .75rem .65rem; text-align: left; vertical-align: top; }
         .course-table th { white-space: nowrap; }
-        .course-table td { border-bottom: 1px solid var(--line); }
+        .course-table td {
+            border-bottom: 1px solid #e9e4f2;
+        }
         .course-table tr:last-child td { border-bottom: 0; }
-        .course-table tbody tr:nth-child(even) { background: #f5f8f5; }
+        .course-table tbody tr:nth-child(even) {
+            background: #f3f3fb;
+        }
         .course-table td:nth-child(3) { width: 40%; }
 
         .course-type {
             display: inline-block;
-            padding: .15rem .45rem;
-            border-radius: .3rem;
+            padding: .13rem .45rem;
+            border: 1px solid var(--line);
+            border-radius: .25rem;
             font-size: .8rem;
             font-weight: 700;
             white-space: nowrap;
         }
 
-        .type-tainan { background: #e3f2e6; color: #22543a; }
-        .type-taipei { background: #e6eff7; color: #254c75; }
-        .type-online { background: #faefdb; color: #684119; }
-        .type-hybrid { background: #efe9f5; color: #594270; }
-        .course-name { color: var(--brand); font-weight: 800; }
+        .type-tainan {
+            background: #e6f0e8;
+            color: #355848;
+        }
+        .type-taipei {
+            background: #e7eef3;
+            color: #3c5666;
+        }
+        .type-online {
+            background: #f7eddf;
+            color: #61482f;
+        }
+        .type-hybrid {
+            background: #f3e7e9;
+            color: #6d4753;
+        }
+        .course-name { color: var(--ink); font-weight: 800; }
         .course-content { margin-top: .2rem; color: var(--muted); font-size: .87rem; }
         .register-btn { font-weight: 800; white-space: nowrap; }
 
@@ -256,31 +430,144 @@
         .intro-card, .contact-item {
             padding: 1rem;
             border: 1px solid var(--line);
-            border-radius: .5rem;
-            background: #f5f8f5;
+            border-radius: .35rem;
+            background: #eef1fa;
             overflow-wrap: anywhere;
         }
 
-        .intro-card h3, .contact-item h3, .contact-people h3 {
-            margin-bottom: .3rem;
-            font-size: 1rem;
-        }
+        .intro-card:nth-child(3) { background: #f2ecfa; border-color: #e6ddef; }
+        .intro-card:nth-child(4) { background: var(--rose-wash); border-color: var(--rose-line); }
 
-        .intro-card p { color: var(--muted); }
+        .intro-card h3, .contact-item h3, .contact-people h3 { margin-bottom: .3rem; font-size: 1rem; }
         .contact-people { margin-top: 1.25rem; }
 
         footer {
-            padding-block: 1.4rem;
-            background: #102e29;
-            color: #dfebe4;
+            padding-block: 1.45rem;
+            border-top: 3px solid #aea1d4;
+            background: #3b3863;
+            color: #fffdf5;
             font-size: .9rem;
         }
 
         footer p + p { margin-top: .25rem; }
 
+        #courses {
+            position: relative;
+            border-color: #ded6ee;
+            border-radius: .8rem;
+            box-shadow: 0 .65rem 1.6rem #61558c12;
+        }
+
+        #courses::before, #courses::after {
+            content: "";
+            position: absolute;
+            width: 1.12rem;
+            height: 1.12rem;
+            border: 2px solid #a38bbd;
+            pointer-events: none;
+        }
+
+        #courses::before {
+            inset: .7rem auto auto .7rem;
+            border-right: 0;
+            border-bottom: 0;
+            border-top-left-radius: .2rem;
+        }
+
+        #courses::after {
+            inset: auto .7rem .7rem auto;
+            border-top: 0;
+            border-left: 0;
+            border-bottom-right-radius: .2rem;
+        }
+
+        .course-overview-heading {
+            position: relative;
+            isolation: isolate;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: .75rem;
+            margin-bottom: .8rem;
+        }
+
+        .course-overview-heading h2 { margin-bottom: 0; }
+
+        .course-ornament {
+            display: block;
+            flex: none;
+            width: clamp(4.6rem, 16vw, 12rem);
+            height: clamp(2.4rem, 6vw, 4.85rem);
+            object-fit: contain;
+            object-position: right center;
+        }
+
+        @media (max-width: 27rem) {
+            .course-overview-heading { align-items: flex-start; }
+            .course-ornament { width: 4.1rem; height: 2.25rem; }
+        }
+
+        .hero::before, .course-overview-heading::before, .hero-actions .button::after {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            pointer-events: none;
+            background: url("academy-watercolor-blue-violet-pink.png") center / 100% 100% no-repeat;
+        }
+
+        .hero::before {
+            inset: -2rem auto auto -2rem;
+            width: min(110vw, 62rem);
+            height: clamp(13rem, 27vw, 23rem);
+            opacity: .67;
+            transform: rotate(-6deg) scale(1);
+        }
+
+        .course-overview-heading::before {
+            inset: -.9rem -1.25rem -.85rem auto;
+            width: min(48%, 29rem);
+            opacity: .7;
+        }
+
+        .hero-actions .button::after {
+            inset: -25%;
+            opacity: 0;
+            transform: scale(.72);
+        }
+
+        .hero-actions .button:hover::after,
+        .hero-actions .button:focus-visible::after {
+            opacity: .24;
+            transform: scale(1.16);
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .hero::before, .course-overview-heading::before,
+            .hero-actions .button::after, .course-ornament {
+                transition: opacity .65s ease, transform .72s ease-out;
+            }
+
+            .wash-enabled .hero:not(.wash-visible)::before {
+                opacity: .2;
+                transform: rotate(-6deg) scale(.88);
+            }
+
+            .wash-enabled #courses:not(.wash-visible) .course-overview-heading::before {
+                opacity: .15;
+                transform: scale(.85);
+            }
+
+            .course-overview-heading:hover .course-ornament {
+                transform: translateY(-2px) rotate(-2deg);
+            }
+        }
+
         @media (max-width: 44rem) {
             .shell { width: min(100% - 1.5rem, 74rem); }
             .hero-grid { grid-template-columns: minmax(0, 1fr); }
+            .campaign-banner, .hero { margin-block-start: .9rem; }
+            .header-inner { padding-block: .75rem; }
+            .nav-links a { font-size: .86rem; }
         }
     </style>
 </head>
@@ -302,11 +589,30 @@
     </header>
 
     <main id="main-content" tabindex="-1">
+        <section class="shell campaign-banner" id="campaign-banner" aria-label="學院公告輪播">
+            <div class="banner-stage">
+                <img class="banner-slide is-current" src="橫幅廣告.jpg" width="1536" height="1024" alt="課程日期異動公告。2 月 19 日新版 ISO 22002-X 前提方案條文訓練班，2 月 26 日新版 FSSC 22000 V.7 額外要求條文訓練班，3 月 16 日新版食品良好衛生規範準則暨常見問題探討，4 月 22 日食品標示管理重點訓練實務，5 月 20 日食品工廠動線設計實戰。">
+                <img class="banner-slide" src="螢幕擷取畫面 2026-12-17 155806.png" width="991" height="418" alt="統一食安學院 2027 課程總覽。掃描圖片上的 QR Code 加入 LINE 社群。2027 年度報名優惠：每堂課同公司 2 人以上同行，享九折優惠。" aria-hidden="true">
+                <img class="banner-slide" src="桌布.png" width="1640" height="800" alt="激發你的熱情。我們的責任不只是讓你知道要怎麼做、做什麼，更重要的是讓你知道為什麼而做。" aria-hidden="true">
+                <button class="banner-zoom" type="button" aria-haspopup="dialog" aria-controls="banner-image-dialog" aria-label="放大目前的橫幅圖片" hidden><span>放大</span></button>
+            </div>
+            <div class="banner-controls" hidden>
+                <button type="button" data-banner-prev>上一張</button>
+                <span class="banner-position" aria-label="第 1 張，共 3 張">1 / 3</span>
+                <button type="button" data-banner-next>下一張</button>
+                <button type="button" data-banner-toggle>暫停</button>
+            </div>
+            <dialog class="banner-dialog" id="banner-image-dialog" aria-label="橫幅圖片放大預覽">
+                <div class="banner-dialog-actions"><button class="banner-dialog-close" type="button" autofocus>關閉</button></div>
+                <img alt="">
+            </dialog>
+        </section>
+
         <section class="hero" id="home" aria-labelledby="home-title">
             <div class="shell hero-grid">
                 <div>
-                    <p class="eyebrow">統一食安學院</p>
-                    <h1 id="home-title">2027 食品安全實務課程</h1>
+                    <h1 id="home-title">統一食安學院</h1>
+                    <p class="hero-subtitle">2027 食品安全實務課程</p>
                     <p class="hero-copy">從食品安全管理、衛生規範到檢驗實務，依工作需求選擇實地、線上或混合課程。</p>
                     <div class="hero-actions">
                         <a class="button" href="#courses">查看年度課程</a>
@@ -326,9 +632,12 @@
 
         <div class="shell content">
             <section class="panel" id="courses" aria-labelledby="courses-title">
-                <h2 id="courses-title">2027 年度課程總覽</h2>
+                <div class="course-overview-heading">
+                    <h2 id="courses-title">2027 年度課程總覽</h2>
+                    <img class="course-ornament" src="academy-course-ornament.png" alt="">
+                </div>
                 <p class="section-copy">查看各課程的日期、時數、名額和費用，再選擇要報名的課程。</p>
-                <p class="discount-banner">同公司 2 人以上同行，享九折優惠。感官品評基礎班與進階班合報，每人 5,600 元。</p>
+                <p class="discount-banner">2027年度報名優惠：每堂課同公司2人以上同行，享九折優惠！</p>
                 <p class="table-help" id="course-table-help">螢幕較窄時，可左右滑動查看完整課程表。</p>
                 <div class="course-table-wrapper" role="region" aria-labelledby="courses-title" aria-describedby="course-table-help" tabindex="0">
                     <table class="course-table">
@@ -406,7 +715,7 @@
                                 </td>
                                 <td>1天<br>(6hr)</td>
                                 <td>35人</td>
-                                <td>2/19</td>
+                                <td>3/16</td>
                                 <td>3,000元/人</td>
                                 <td><a href="mailto:foodsafety8565@gmail.com?subject=%E5%A0%B1%E5%90%8D%E8%AA%B2%E7%A8%8B5%EF%BC%9A%E6%96%B0%E7%89%88GHP" class="register-btn">Email 報名</a></td>
                             </tr>
@@ -458,7 +767,7 @@
                                 </td>
                                 <td>1天<br>(6hr)</td>
                                 <td>35人</td>
-                                <td>3/17</td>
+                                <td>2/19</td>
                                 <td>3,000元/人</td>
                                 <td><a href="mailto:foodsafety8565@gmail.com?subject=%E5%A0%B1%E5%90%8D%E8%AA%B2%E7%A8%8B9%EF%BC%9AISO%2022002-X" class="register-btn">Email 報名</a></td>
                             </tr>
@@ -471,7 +780,7 @@
                                 </td>
                                 <td>1天<br>(6hr)</td>
                                 <td>35人</td>
-                                <td>3/26</td>
+                                <td>2/26</td>
                                 <td>5,500元/人</td>
                                 <td><a href="mailto:foodsafety8565@gmail.com?subject=%E5%A0%B1%E5%90%8D%E8%AA%B2%E7%A8%8B10%EF%BC%9AFSSC%2022000%20V.7" class="register-btn">Email 報名</a></td>
                             </tr>
@@ -510,7 +819,7 @@
                                 </td>
                                 <td>1天<br>(6hr)</td>
                                 <td>35人</td>
-                                <td>4/23</td>
+                                <td>4/22</td>
                                 <td>3,000元/人</td>
                                 <td><a href="mailto:foodsafety8565@gmail.com?subject=%E5%A0%B1%E5%90%8D%E8%AA%B2%E7%A8%8B13%EF%BC%9A%E9%A3%9F%E5%93%81%E6%A8%99%E7%A4%BA%E7%AE%A1%E7%90%86" class="register-btn">Email 報名</a></td>
                             </tr>
@@ -549,7 +858,7 @@
                                 </td>
                                 <td>1天<br>(6hr)</td>
                                 <td>35人</td>
-                                <td>5/19</td>
+                                <td>5/20</td>
                                 <td>3,000元/人</td>
                                 <td><a href="mailto:foodsafety8565@gmail.com?subject=%E5%A0%B1%E5%90%8D%E8%AA%B2%E7%A8%8B16%EF%BC%9A%E5%8B%95%E7%B7%9A%E8%A8%AD%E8%A8%88%E5%AF%A6%E6%88%B0" class="register-btn">Email 報名</a></td>
                             </tr>
@@ -859,6 +1168,108 @@
             } catch {
                 // Keep the original registration links if the service is unavailable.
             }
+        })();
+    </script>
+    <script>
+        (() => {
+            if (!("IntersectionObserver" in window) ||
+                !window.matchMedia("(prefers-reduced-motion: no-preference)").matches) return;
+
+            const sections = document.querySelectorAll(".hero, #courses");
+            const washObserver = new IntersectionObserver((entries) => {
+                for (const entry of entries) {
+                    if (!entry.isIntersecting) continue;
+                    entry.target.classList.add("wash-visible");
+                    washObserver.unobserve(entry.target);
+                }
+            }, { rootMargin: "0px 0px -6% 0px" });
+
+            document.documentElement.classList.add("wash-enabled");
+            sections.forEach((section) => washObserver.observe(section));
+        })();
+    </script>
+    <script>
+        (() => {
+            const banner = document.querySelector("#campaign-banner");
+            const stage = banner.querySelector(".banner-stage");
+            const slides = [...stage.querySelectorAll(".banner-slide")];
+            if (slides.length < 2) return;
+
+            const controls = banner.querySelector(".banner-controls");
+            const position = controls.querySelector(".banner-position");
+            const toggle = controls.querySelector("[data-banner-toggle]");
+            const zoom = stage.querySelector(".banner-zoom");
+            const dialog = banner.querySelector("#banner-image-dialog");
+            const largeImage = dialog.querySelector("img");
+            const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+            let playing = !reducedMotion.matches;
+            let hovering = false;
+            let current = 0;
+            let timer;
+
+            function show(index) {
+                slides[current].classList.remove("is-current");
+                slides[current].setAttribute("aria-hidden", "true");
+                current = (index + slides.length) % slides.length;
+                slides[current].classList.add("is-current");
+                slides[current].removeAttribute("aria-hidden");
+                position.textContent = `${current + 1} / ${slides.length}`;
+                position.setAttribute("aria-label", `第 ${current + 1} 張，共 ${slides.length} 張`);
+            }
+
+            function syncPlayback() {
+                window.clearInterval(timer);
+                toggle.textContent = playing ? "暫停" : "播放";
+                if (playing && !hovering && !document.hidden && !dialog.open) {
+                    timer = window.setInterval(() => show(current + 1), 3000);
+                }
+            }
+
+            function select(direction) {
+                playing = false;
+                show(current + direction);
+                syncPlayback();
+            }
+
+            controls.querySelector("[data-banner-prev]").addEventListener("click", () => select(-1));
+            controls.querySelector("[data-banner-next]").addEventListener("click", () => select(1));
+            toggle.addEventListener("click", () => {
+                playing = !playing;
+                syncPlayback();
+            });
+            stage.addEventListener("mouseenter", () => {
+                hovering = true;
+                syncPlayback();
+            });
+            stage.addEventListener("mouseleave", () => {
+                hovering = false;
+                syncPlayback();
+            });
+            zoom.addEventListener("click", () => {
+                const slide = slides[current];
+                largeImage.alt = slide.alt;
+                largeImage.src = slide.currentSrc || slide.src;
+                dialog.showModal();
+                syncPlayback();
+            });
+            function closeZoom() {
+                dialog.close();
+                hovering = stage.matches(":hover");
+                syncPlayback();
+            }
+            dialog.querySelector(".banner-dialog-close").addEventListener("click", closeZoom);
+            dialog.addEventListener("cancel", (event) => {
+                event.preventDefault();
+                closeZoom();
+            });
+            document.addEventListener("visibilitychange", syncPlayback);
+            reducedMotion.addEventListener("change", (event) => {
+                if (event.matches) playing = false;
+                syncPlayback();
+            });
+            controls.hidden = false;
+            zoom.hidden = typeof dialog.showModal !== "function";
+            syncPlayback();
         })();
     </script>
 </body>
