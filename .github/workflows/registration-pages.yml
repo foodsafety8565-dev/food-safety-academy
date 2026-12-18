@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - index.html
+      - academy-admin-owl.png
       - 'academy-watercolor-blue-violet-pink.png'
       - 'academy-course-ornament.png'
       - '桌布.png'
@@ -31,7 +32,7 @@ jobs:
         run: |
           mkdir _site
           cp index.html _site/index.html
-          for asset in 'academy-watercolor-blue-violet-pink.png' 'academy-course-ornament.png' '桌布.png' '橫幅廣告.jpg' '螢幕擷取畫面 2026-12-17 155806.png'; do
+          for asset in 'academy-admin-owl.png' 'academy-watercolor-blue-violet-pink.png' 'academy-course-ornament.png' '桌布.png' '橫幅廣告.jpg' '螢幕擷取畫面 2026-12-17 155806.png'; do
             if [ -f "$asset" ]; then cp -- "$asset" _site/; fi
           done
       - uses: actions/upload-pages-artifact@v4
