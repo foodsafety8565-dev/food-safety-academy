@@ -123,8 +123,7 @@
             isolation: isolate;
             display: grid;
             grid-template-rows: minmax(0, 1fr) auto;
-            height: clamp(8rem, 15vw, 13.7rem);
-            margin-block: 1.2rem 0;
+            height: clamp(9.5rem, 18vw, 14rem);
             padding: .3rem;
             overflow: hidden;
             border: 1px solid #e4dff0;
@@ -229,13 +228,19 @@
             position: relative;
             isolation: isolate;
             overflow: hidden;
-            margin-top: .8rem;
             border-bottom: 1px solid #e7e1f4;
             background: linear-gradient(124deg, #faf7ff86 5%, #eee7fa80 60%, #f9eaf590);
         }
 
+        .hero-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+            align-items: center;
+            gap: clamp(1.5rem, 4vw, 3rem);
+            padding-block: clamp(1.6rem, 3.7vw, 3rem);
+        }
+
         .hero-content {
-            padding-block: clamp(2.5rem, 5.2vw, 4.25rem);
             text-align: center;
         }
 
@@ -500,8 +505,8 @@
         }
 
         .hero::before {
-            inset: -2rem auto auto 50%;
-            width: min(110vw, 62rem);
+            inset: -2rem auto auto 29%;
+            width: min(78vw, 58rem);
             height: clamp(13rem, 27vw, 23rem);
             opacity: .67;
             translate: -50% 0;
@@ -547,9 +552,14 @@
             }
         }
 
+        @media (max-width: 50rem) {
+            .hero-layout { grid-template-columns: minmax(0, 1fr); }
+            .hero .campaign-banner { width: min(100%, 31rem); margin-inline: auto; }
+            .hero::before { left: 50%; width: min(110vw, 42rem); }
+        }
+
         @media (max-width: 44rem) {
             .shell { width: min(100% - 1.5rem, 74rem); }
-            .campaign-banner, .hero { margin-block-start: .9rem; }
             .header-inner { padding-block: .75rem; }
             .nav-links a { font-size: .86rem; }
         }
@@ -573,34 +583,35 @@
     </header>
 
     <main id="main-content" tabindex="-1">
-        <section class="shell campaign-banner" id="campaign-banner" aria-label="學院公告輪播">
-            <div class="banner-stage">
-                <img class="banner-slide is-current" src="橫幅廣告.jpg" width="1536" height="1024" alt="課程日期異動公告。2 月 19 日新版 ISO 22002-X 前提方案條文訓練班，2 月 26 日新版 FSSC 22000 V.7 額外要求條文訓練班，3 月 16 日新版食品良好衛生規範準則暨常見問題探討，4 月 22 日食品標示管理重點訓練實務，5 月 20 日食品工廠動線設計實戰。">
-                <img class="banner-slide" src="螢幕擷取畫面 2026-12-17 155806.png" width="991" height="418" alt="統一食安學院 2027 課程總覽。掃描圖片上的 QR Code 加入 LINE 社群。2027 年度報名優惠：每堂課同公司 2 人以上同行，享九折優惠。" aria-hidden="true">
-                <img class="banner-slide" src="桌布.png" width="1640" height="800" alt="激發你的熱情。我們的責任不只是讓你知道要怎麼做、做什麼，更重要的是讓你知道為什麼而做。" aria-hidden="true">
-                <button class="banner-zoom" type="button" aria-haspopup="dialog" aria-controls="banner-image-dialog" aria-label="放大目前的橫幅圖片" hidden><span>放大</span></button>
-            </div>
-            <div class="banner-controls" hidden>
-                <button type="button" data-banner-prev>上一張</button>
-                <span class="banner-position" aria-label="第 1 張，共 3 張">1 / 3</span>
-                <button type="button" data-banner-next>下一張</button>
-                <button type="button" data-banner-toggle>暫停</button>
-            </div>
-            <dialog class="banner-dialog" id="banner-image-dialog" aria-label="橫幅圖片放大預覽">
-                <div class="banner-dialog-actions"><button class="banner-dialog-close" type="button" autofocus>關閉</button></div>
-                <img alt="">
-            </dialog>
-        </section>
-
         <section class="hero" id="home" aria-labelledby="home-title">
-            <div class="shell hero-content">
-                <h1 id="home-title">統一食安學院</h1>
-                <p class="hero-subtitle">-最懂食品現場管理的課程專家-</p>
-                <p class="hero-copy">從食品安全管理、衛生規範到檢驗實務，依工作需求選擇實地、線上或混合課程。</p>
-                <div class="hero-actions">
-                    <a class="button" href="#courses">查看年度課程</a>
-                    <a class="button secondary" href="#info">閱讀報名須知</a>
+            <div class="shell hero-layout">
+                <div class="hero-content">
+                    <h1 id="home-title">統一食安學院</h1>
+                    <p class="hero-subtitle">-最懂食品現場管理的課程專家-</p>
+                    <p class="hero-copy">從食品安全管理、衛生規範到檢驗實務，依工作需求選擇實地、線上或混合課程。</p>
+                    <div class="hero-actions">
+                        <a class="button" href="#courses">查看年度課程</a>
+                        <a class="button secondary" href="#info">閱讀報名須知</a>
+                    </div>
                 </div>
+                <section class="campaign-banner" id="campaign-banner" aria-label="學院公告輪播">
+                    <div class="banner-stage">
+                        <img class="banner-slide is-current" src="橫幅廣告.jpg" width="1536" height="1024" alt="課程日期異動公告。2 月 19 日新版 ISO 22002-X 前提方案條文訓練班，2 月 26 日新版 FSSC 22000 V.7 額外要求條文訓練班，3 月 16 日新版食品良好衛生規範準則暨常見問題探討，4 月 22 日食品標示管理重點訓練實務，5 月 20 日食品工廠動線設計實戰。">
+                        <img class="banner-slide" src="螢幕擷取畫面 2026-12-17 155806.png" width="991" height="418" alt="統一食安學院 2027 課程總覽。掃描圖片上的 QR Code 加入 LINE 社群。2027 年度報名優惠：每堂課同公司 2 人以上同行，享九折優惠。" aria-hidden="true">
+                        <img class="banner-slide" src="桌布.png" width="1640" height="800" alt="激發你的熱情。我們的責任不只是讓你知道要怎麼做、做什麼，更重要的是讓你知道為什麼而做。" aria-hidden="true">
+                        <button class="banner-zoom" type="button" aria-haspopup="dialog" aria-controls="banner-image-dialog" aria-label="放大目前的橫幅圖片" hidden><span>放大</span></button>
+                    </div>
+                    <div class="banner-controls" hidden>
+                        <button type="button" data-banner-prev>上一張</button>
+                        <span class="banner-position" aria-label="第 1 張，共 3 張">1 / 3</span>
+                        <button type="button" data-banner-next>下一張</button>
+                        <button type="button" data-banner-toggle>暫停</button>
+                    </div>
+                    <dialog class="banner-dialog" id="banner-image-dialog" aria-label="橫幅圖片放大預覽">
+                        <div class="banner-dialog-actions"><button class="banner-dialog-close" type="button" autofocus>關閉</button></div>
+                        <img alt="">
+                    </dialog>
+                </section>
             </div>
         </section>
 
