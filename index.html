@@ -110,12 +110,26 @@
 
         .nav-links a:hover { color: var(--accent); text-decoration: underline; }
 
-        .nav-links a[href$="/admin"] {
-            padding-inline: .72rem;
-            border: 1px solid #e4c7da;
-            border-radius: .4rem;
-            background: #faedf5;
-            color: #6f3d5f;
+        .admin-shortcut {
+            position: fixed;
+            z-index: 3;
+            right: max(.7rem, env(safe-area-inset-right, 0px));
+            bottom: max(.7rem, env(safe-area-inset-bottom, 0px));
+            display: grid;
+            place-items: center;
+            width: clamp(3.125rem, 6vw, 4rem);
+            aspect-ratio: 1;
+            padding: .25rem;
+            border: 1px solid #d8cfea;
+            border-radius: 50%;
+            background: #fefbff;
+            box-shadow: 0 .3rem .9rem #51487935;
+        }
+
+        .admin-shortcut img { display: block; width: 100%; height: auto; }
+        .admin-shortcut:hover, .admin-shortcut:focus-visible {
+            background: var(--lavender);
+            border-color: #a492c6;
         }
 
         .campaign-banner {
@@ -609,7 +623,6 @@
                     <li><a href="#info">報名須知</a></li>
                     <li><a href="#intro">學院介紹</a></li>
                     <li><a href="#contact">聯絡我們</a></li>
-                    <li><a href="https://food-safety-registration.foodsafety8565.workers.dev/admin">報名管理登入</a></li>
                 </ul>
             </nav>
         </div>
@@ -1179,6 +1192,9 @@
             <p>衛生講習訓練機構：南臺科技大學｜協辦單位：統一食安中心食安學院</p>
         </div>
     </footer>
+    <a class="admin-shortcut" href="https://food-safety-registration.foodsafety8565.workers.dev/admin" aria-label="報名管理登入" title="報名管理登入">
+        <img src="academy-admin-owl.png" width="144" height="144" alt="">
+    </a>
     <script>
         (async () => {
             const endpoint = "https://food-safety-registration.foodsafety8565.workers.dev/api/registration-links";
