@@ -418,6 +418,7 @@
             overflow-wrap: anywhere;
         }
         .course-detail h2 { margin-block: 1.5rem .4rem; }
+        .course-detail-intro, [data-course-text] { white-space: pre-wrap; overflow-wrap: anywhere; }
         .course-facts {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
@@ -1153,6 +1154,14 @@
             <h1 id="course-detail-title"></h1>
             <h2>課程簡介</h2>
             <p class="course-detail-intro"></p>
+            <section hidden>
+                <h2>課程大綱</h2>
+                <p data-course-text="outline"></p>
+            </section>
+            <section hidden>
+                <h2>講師介紹</h2>
+                <p data-course-text="instructor"></p>
+            </section>
             <dl class="course-facts">
                 <div><dt>上課方式</dt><dd data-course-cell="1"></dd></div>
                 <div><dt>開課日期</dt><dd data-course-cell="5"></dd></div>
@@ -1186,6 +1195,31 @@
                 detail.querySelector(".course-detail-register").replaceChildren(copy);
             }
 
+            async function loadCourseDetails(number) {
+                const url = new URL("course-details", endpoint);
+                url.searchParams.set("course", number);
+                try {
+                    const response = await fetch(url, {
+                        credentials: "omit",
+                        cache: "no-store",
+                        signal: AbortSignal.timeout(7000),
+                    });
+                    if (!response.ok) return;
+                    const details = await response.json();
+                    if (typeof details?.introduction === "string" && details.introduction.trim()) {
+                        detail.querySelector(".course-detail-intro").textContent = details.introduction;
+                    }
+                    for (const paragraph of detail.querySelectorAll("[data-course-text]")) {
+                        const text = details?.[paragraph.dataset.courseText];
+                        if (typeof text !== "string" || !text.trim()) continue;
+                        paragraph.textContent = text;
+                        paragraph.parentElement.hidden = false;
+                    }
+                } catch {
+                    // Keep the existing description if the managed content is unavailable.
+                }
+            }
+
             if (selectedRow) {
                 const title = selectedRow.querySelector(".course-name").textContent.trim();
                 detail.querySelector("h1").textContent = title;
@@ -1206,6 +1240,7 @@
                 for (const link of document.querySelectorAll(".site-header a[href^='#'], .course-detail a[href^='#']")) {
                     link.href = new URL(link.getAttribute("href"), home).href;
                 }
+                void loadCourseDetails(requested);
             }
 
             try {
