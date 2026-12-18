@@ -123,7 +123,7 @@
             isolation: isolate;
             display: grid;
             grid-template-rows: minmax(0, 1fr) auto;
-            height: clamp(9.5rem, 18vw, 14rem);
+            min-height: clamp(14rem, 21vw, 17rem);
             padding: .3rem;
             overflow: hidden;
             border: 1px solid #e4dff0;
@@ -234,13 +234,16 @@
 
         .hero-layout {
             display: grid;
-            grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
-            align-items: center;
+            grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+            align-items: stretch;
             gap: clamp(1.5rem, 4vw, 3rem);
             padding-block: clamp(1.6rem, 3.7vw, 3rem);
         }
 
         .hero-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
             text-align: center;
         }
 
@@ -554,7 +557,12 @@
 
         @media (max-width: 50rem) {
             .hero-layout { grid-template-columns: minmax(0, 1fr); }
-            .hero .campaign-banner { width: min(100%, 31rem); margin-inline: auto; }
+            .hero .campaign-banner {
+                width: min(100%, 31rem);
+                height: clamp(9.5rem, 18vw, 14rem);
+                min-height: 0;
+                margin-inline: auto;
+            }
             .hero::before { left: 50%; width: min(110vw, 42rem); }
         }
 
