@@ -234,17 +234,15 @@
             background: linear-gradient(124deg, #faf7ff86 5%, #eee7fa80 60%, #f9eaf590);
         }
 
-        .hero-grid {
-            display: grid;
-            grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-            align-items: center;
-            gap: clamp(2rem, 7vw, 5rem);
+        .hero-content {
             padding-block: clamp(2.5rem, 5.2vw, 4.25rem);
+            text-align: center;
         }
 
         .hero-subtitle {
             display: flex;
             align-items: center;
+            justify-content: center;
             gap: .65rem;
             color: #4d4b7d;
             font-weight: 700;
@@ -254,9 +252,9 @@
             letter-spacing: .04em;
         }
 
-        .hero-subtitle::before {
+        .hero-subtitle::before, .hero-subtitle::after {
             content: "";
-            width: 1.85rem;
+            width: clamp(.7rem, 3vw, 1.85rem);
             flex-shrink: 0;
             height: .23rem;
             border-radius: 64% 45% 55% 72%;
@@ -271,11 +269,12 @@
             letter-spacing: .025em;
         }
 
-        .hero-copy { max-width: 40em; color: var(--muted); }
+        .hero-copy { max-width: 40em; margin-inline: auto; color: var(--muted); }
 
         .hero-actions {
             display: flex;
             flex-wrap: wrap;
+            justify-content: center;
             gap: .65rem;
             margin-top: 1.35rem;
         }
@@ -307,21 +306,6 @@
         .button.secondary:hover {
             background: var(--lavender);
         }
-
-        .hero-details {
-            padding: clamp(1.1rem, 2.6vw, 1.55rem);
-            border: 1px solid #e1daf0;
-            border-radius: .65rem;
-            background: #fffcffe8;
-            box-shadow: 0 .6rem 1.7rem #60568e14;
-        }
-
-        .hero-details h2 { color: var(--brand); font-size: 1.1rem; }
-        .hero-details dl { margin: .45rem 0 0; }
-        .hero-details dl div { padding: .55rem 0; border-top: 1px solid var(--line); }
-        .hero-details dl div:last-child { padding-bottom: 0; }
-        .hero-details dt { color: var(--muted); font-size: .875rem; }
-        .hero-details dd { margin: .12rem 0 0; font-weight: 700; }
 
         .content {
             display: grid;
@@ -516,10 +500,11 @@
         }
 
         .hero::before {
-            inset: -2rem auto auto -2rem;
+            inset: -2rem auto auto 50%;
             width: min(110vw, 62rem);
             height: clamp(13rem, 27vw, 23rem);
             opacity: .67;
+            translate: -50% 0;
             transform: rotate(-6deg) scale(1);
         }
 
@@ -564,7 +549,6 @@
 
         @media (max-width: 44rem) {
             .shell { width: min(100% - 1.5rem, 74rem); }
-            .hero-grid { grid-template-columns: minmax(0, 1fr); }
             .campaign-banner, .hero { margin-block-start: .9rem; }
             .header-inner { padding-block: .75rem; }
             .nav-links a { font-size: .86rem; }
@@ -609,23 +593,13 @@
         </section>
 
         <section class="hero" id="home" aria-labelledby="home-title">
-            <div class="shell hero-grid">
-                <div>
-                    <h1 id="home-title">統一食安學院</h1>
-                    <p class="hero-subtitle">2027 食品安全實務課程</p>
-                    <p class="hero-copy">從食品安全管理、衛生規範到檢驗實務，依工作需求選擇實地、線上或混合課程。</p>
-                    <div class="hero-actions">
-                        <a class="button" href="#courses">查看年度課程</a>
-                        <a class="button secondary" href="#info">閱讀報名須知</a>
-                    </div>
-                </div>
-                <div class="hero-details">
-                    <h2>開課資訊</h2>
-                    <dl>
-                        <div><dt>年度課程</dt><dd>31 堂</dd></div>
-                        <div><dt>上課方式</dt><dd>台南實地、台北實地、線上與混合</dd></div>
-                        <div><dt>報名方式</dt><dd>選擇課程後以 Email 報名</dd></div>
-                    </dl>
+            <div class="shell hero-content">
+                <h1 id="home-title">統一食安學院</h1>
+                <p class="hero-subtitle">2027 食品安全實務課程</p>
+                <p class="hero-copy">從食品安全管理、衛生規範到檢驗實務，依工作需求選擇實地、線上或混合課程。</p>
+                <div class="hero-actions">
+                    <a class="button" href="#courses">查看年度課程</a>
+                    <a class="button secondary" href="#info">閱讀報名須知</a>
                 </div>
             </div>
         </section>
