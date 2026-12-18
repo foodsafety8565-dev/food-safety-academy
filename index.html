@@ -315,7 +315,7 @@
             background: var(--lavender);
         }
 
-        .content {
+        .content:not([hidden]) {
             display: grid;
             grid-template-columns: minmax(0, 1fr);
             gap: 1.65rem;
@@ -405,9 +405,33 @@
             background: #f3e7e9;
             color: #6d4753;
         }
-        .course-name { color: var(--ink); font-weight: 800; }
+        .course-name { color: var(--brand); font-weight: 800; }
         .course-content { margin-top: .2rem; color: var(--muted); font-size: .87rem; }
         .register-btn { font-weight: 800; white-space: nowrap; }
+
+        .course-detail { margin-block: clamp(1rem, 4vw, 3rem); }
+        .course-detail h1 {
+            margin-block: .75rem 1.2rem;
+            color: var(--ink);
+            font-size: clamp(1.6rem, 4vw, 2.7rem);
+            line-height: 1.3;
+            overflow-wrap: anywhere;
+        }
+        .course-detail h2 { margin-block: 1.5rem .4rem; }
+        .course-facts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+            gap: .55rem;
+            margin: 1.4rem 0;
+        }
+        .course-facts > div {
+            padding: .65rem .8rem;
+            border: 1px solid var(--line);
+            border-radius: .45rem;
+            background: var(--lavender);
+        }
+        .course-facts dt { color: var(--muted); font-size: .875rem; }
+        .course-facts dd { margin: 0; font-weight: 700; }
 
         .info-list { padding-left: 1.25rem; margin-bottom: 0; }
         .info-list li + li { margin-top: .55rem; }
@@ -651,7 +675,7 @@
                                 <td>1</td>
                                 <td><span class="course-type type-tainan">台南實地</span></td>
                                 <td>
-                                    <div class="course-name">品質改善與問題解決 QC 七大手法應用實務(台南班)(核發證書)</div>
+                                    <a class="course-name" href="?course=1" target="_blank" rel="noopener">品質改善與問題解決 QC 七大手法應用實務(台南班)(核發證書)</a>
                                     <div class="course-content">全程電腦excel實作演練，涵蓋特性要因圖、柏拉圖、散佈圖、管制圖等七大手法</div>
                                 </td>
                                 <td>2天<br>(12hr)</td>
@@ -664,7 +688,7 @@
                                 <td>2</td>
                                 <td><span class="course-type type-hybrid">台南實地+線上</span></td>
                                 <td>
-                                    <div class="course-name">食品工廠過敏原管制與清潔有效性評估實務(核發衛生講習時數6小時與證書)</div>
+                                    <a class="course-name" href="?course=2" target="_blank" rel="noopener">食品工廠過敏原管制與清潔有效性評估實務(核發衛生講習時數6小時與證書)</a>
                                     <div class="course-content">從法規及國際驗證方案談過敏原管制要求，含清潔程序與有效性評估</div>
                                 </td>
                                 <td>1天<br>(6hr)</td>
@@ -677,7 +701,7 @@
                                 <td>3</td>
                                 <td><span class="course-type type-online">線上互動</span></td>
                                 <td>
-                                    <div class="course-name">食品工廠儀器校正管理實務培訓班(核發衛生講習時數6小時與證書)</div>
+                                    <a class="course-name" href="?course=3" target="_blank" rel="noopener">食品工廠儀器校正管理實務培訓班(核發衛生講習時數6小時與證書)</a>
                                     <div class="course-content">校正管理概念、磅秤校正實務、溫度計校正實務</div>
                                 </td>
                                 <td>1天<br>(6hr)</td>
@@ -690,7 +714,7 @@
                                 <td>4</td>
                                 <td><span class="course-type type-taipei">台北實地</span></td>
                                 <td>
-                                    <div class="course-name">品質改善與問題解決 QC 七大手法應用實務(台北班)(核發證書)</div>
+                                    <a class="course-name" href="?course=4" target="_blank" rel="noopener">品質改善與問題解決 QC 七大手法應用實務(台北班)(核發證書)</a>
                                     <div class="course-content">全程電腦excel實作演練，涵蓋特性要因圖、柏拉圖、散佈圖、管制圖等七大手法</div>
                                 </td>
                                 <td>2天<br>(12hr)</td>
@@ -703,7 +727,7 @@
                                 <td>5</td>
                                 <td><span class="course-type type-hybrid">台南實地+線上</span></td>
                                 <td>
-                                    <div class="course-name">新版食品良好衛生規範準則暨常見問題探討(核發衛生講習時數6小時與證書)</div>
+                                    <a class="course-name" href="?course=5" target="_blank" rel="noopener">新版食品良好衛生規範準則暨常見問題探討(核發衛生講習時數6小時與證書)</a>
                                     <div class="course-content">新版GHP規範介紹、實務案例研討、常見問題探討</div>
                                 </td>
                                 <td>1天<br>(6hr)</td>
@@ -716,7 +740,7 @@
                                 <td>6</td>
                                 <td><span class="course-type type-hybrid">台南實地+線上</span></td>
                                 <td>
-                                    <div class="course-name">食品廣告法規與網購平台廣告宣傳管理實務(核發證書)</div>
+                                    <a class="course-name" href="?course=6" target="_blank" rel="noopener">食品廣告法規與網購平台廣告宣傳管理實務(核發證書)</a>
                                     <div class="course-content">食品、健康食品、網購平台廣告法規及違規案例說明</div>
                                 </td>
                                 <td>半天<br>(3hr)</td>
@@ -729,7 +753,7 @@
                                 <td>7</td>
                                 <td><span class="course-type type-tainan">台南實地</span></td>
                                 <td>
-                                    <div class="course-name">食品微生物衛生檢驗班(台南上課)(核發證書)</div>
+                                    <a class="course-name" href="?course=7" target="_blank" rel="noopener">食品微生物衛生檢驗班(台南上課)(核發證書)</a>
                                     <div class="course-content">兩天均入標準實驗室實習，含總生菌數、大腸桿菌、格蘭氏染色等檢驗實習</div>
                                 </td>
                                 <td>2天<br>(14hr)</td>
@@ -742,7 +766,7 @@
                                 <td>8</td>
                                 <td><span class="course-type type-hybrid">台南實地+線上</span></td>
                                 <td>
-                                    <div class="course-name">食品防護與食品詐欺管理實務(核發證書)</div>
+                                    <a class="course-name" href="?course=8" target="_blank" rel="noopener">食品防護與食品詐欺管理實務(核發證書)</a>
                                     <div class="course-content">食品防護威脅點評估、食品詐欺脆弱性評估、企業實務管理案例</div>
                                 </td>
                                 <td>1天<br>(6hr)</td>
@@ -755,7 +779,7 @@
                                 <td>9</td>
                                 <td><span class="course-type type-online">線上互動</span></td>
                                 <td>
-                                    <div class="course-name">新版(2025) ISO 22002-X 前提方案條文訓練班(核發證書)</div>
+                                    <a class="course-name" href="?course=9" target="_blank" rel="noopener">新版(2025) ISO 22002-X 前提方案條文訓練班(核發證書)</a>
                                     <div class="course-content">ISO 22002:2025架構簡介、ISO 22002-100/1/4條文說明與案例研討</div>
                                 </td>
                                 <td>1天<br>(6hr)</td>
@@ -768,7 +792,7 @@
                                 <td>10</td>
                                 <td><span class="course-type type-online">線上互動</span></td>
                                 <td>
-                                    <div class="course-name">新版 FSSC 22000 V.7 額外要求條文訓練班(核發證書)</div>
+                                    <a class="course-name" href="?course=10" target="_blank" rel="noopener">新版 FSSC 22000 V.7 額外要求條文訓練班(核發證書)</a>
                                     <div class="course-content">FSSC 22000 V.7轉版簡介、額外要求條文說明、AI人工智能要求說明</div>
                                 </td>
                                 <td>1天<br>(6hr)</td>
@@ -781,7 +805,7 @@
                                 <td>11</td>
                                 <td><span class="course-type type-online">線上互動</span></td>
                                 <td>
-                                    <div class="course-name">食品安全管制系統暨GHP內部稽核與改善追蹤實務(核發衛生講習時數6小時與證書)</div>
+                                    <a class="course-name" href="?course=11" target="_blank" rel="noopener">食品安全管制系統暨GHP內部稽核與改善追蹤實務(核發衛生講習時數6小時與證書)</a>
                                     <div class="course-content">內部稽核管理、改善追蹤管理、常見問題案例研討</div>
                                 </td>
                                 <td>1天<br>(6hr)</td>
@@ -794,7 +818,7 @@
                                 <td>12</td>
                                 <td><span class="course-type type-online">線上互動</span></td>
                                 <td>
-                                    <div class="course-name">食品工廠環境監控與管理實務班(核發衛生講習時數6小時與證書)</div>
+                                    <a class="course-name" href="?course=12" target="_blank" rel="noopener">食品工廠環境監控與管理實務班(核發衛生講習時數6小時與證書)</a>
                                     <div class="course-content">環境衛生指標菌與病原菌簡介、微生物塗抹技巧、落菌監控、工程取樣技巧</div>
                                 </td>
                                 <td>1天<br>(6hr)</td>
@@ -807,7 +831,7 @@
                                 <td>13</td>
                                 <td><span class="course-type type-hybrid">台南實地+線上</span></td>
                                 <td>
-                                    <div class="course-name">食品標示管理重點訓練實務(核發衛生講習時數6小時與證書)</div>
+                                    <a class="course-name" href="?course=13" target="_blank" rel="noopener">食品標示管理重點訓練實務(核發衛生講習時數6小時與證書)</a>
                                     <div class="course-content">食品標示相關法規、營養標示計算、標示宣稱規定、違規案例研討</div>
                                 </td>
                                 <td>1天<br>(6hr)</td>
@@ -820,7 +844,7 @@
                                 <td>14</td>
                                 <td><span class="course-type type-tainan">台南實地</span></td>
                                 <td>
-                                    <div class="course-name">食品衛生指標菌及病原菌快速檢測班(台南上課)(核發證書)</div>
+                                    <a class="course-name" href="?course=14" target="_blank" rel="noopener">食品衛生指標菌及病原菌快速檢測班(台南上課)(核發證書)</a>
                                     <div class="course-content">含生菌數、大腸桿菌、金黃色葡萄球菌、沙門氏菌等快速檢測實習</div>
                                 </td>
                                 <td>1天<br>(7hr)</td>
@@ -833,7 +857,7 @@
                                 <td>15</td>
                                 <td><span class="course-type type-online">線上互動</span></td>
                                 <td>
-                                    <div class="course-name">病媒防治管理實務(核發衛生講習時數6小時與證書)</div>
+                                    <a class="course-name" href="?course=15" target="_blank" rel="noopener">病媒防治管理實務(核發衛生講習時數6小時與證書)</a>
                                     <div class="course-content">病媒防治法規、三不三環管理、IPM綜合病媒管理技術、廠商管理</div>
                                 </td>
                                 <td>1天<br>(6hr)</td>
@@ -846,7 +870,7 @@
                                 <td>16</td>
                                 <td><span class="course-type type-hybrid">台南實地+線上</span></td>
                                 <td>
-                                    <div class="course-name">食品工廠動線設計實戰：從區域劃分到四流管理(核發衛生講習時數與證書)</div>
+                                    <a class="course-name" href="?course=16" target="_blank" rel="noopener">食品工廠動線設計實戰：從區域劃分到四流管理(核發衛生講習時數與證書)</a>
                                     <div class="course-content">區域劃分、清潔度區隔、人物氣水四流動線設計、常見稽核缺失研討</div>
                                 </td>
                                 <td>1天<br>(6hr)</td>
@@ -859,7 +883,7 @@
                                 <td>17</td>
                                 <td><span class="course-type type-tainan">台南實地</span></td>
                                 <td>
-                                    <div class="course-name">研發如何和行銷業務一起說品牌故事(核發證書)</div>
+                                    <a class="course-name" href="?course=17" target="_blank" rel="noopener">研發如何和行銷業務一起說品牌故事(核發證書)</a>
                                     <div class="course-content">品牌價值協作、品牌故事打造、目標客群分析、品牌溝通策略、實戰案例解析</div>
                                 </td>
                                 <td>1天<br>(6hr)</td>
@@ -872,7 +896,7 @@
                                 <td>18</td>
                                 <td><span class="course-type type-online">線上互動</span></td>
                                 <td>
-                                    <div class="course-name">食品工廠清潔劑與消毒劑管理實務班(核發衛生講習時數6小時與證書)</div>
+                                    <a class="course-name" href="?course=18" target="_blank" rel="noopener">食品工廠清潔劑與消毒劑管理實務班(核發衛生講習時數6小時與證書)</a>
                                     <div class="course-content">清潔劑與消毒劑原理、選用原則、使用管理、效果驗證、常見問題案例</div>
                                 </td>
                                 <td>1天<br>(6hr)</td>
@@ -885,7 +909,7 @@
                                 <td>19</td>
                                 <td><span class="course-type type-tainan">台南實地</span></td>
                                 <td>
-                                    <div class="course-name">食品業水活性檢測原理與實務班(台南班)(核發證書)</div>
+                                    <a class="course-name" href="?course=19" target="_blank" rel="noopener">食品業水活性檢測原理與實務班(台南班)(核發證書)</a>
                                     <div class="course-content">水活性原理、檢測方法、儀器操作實習、管理應用、常見問題解析</div>
                                 </td>
                                 <td>1天<br>(6hr)</td>
@@ -898,7 +922,7 @@
                                 <td>20</td>
                                 <td><span class="course-type type-taipei">台北實地</span></td>
                                 <td>
-                                    <div class="course-name">食品業水活性檢測原理與實務班(台北班)(核發證書)</div>
+                                    <a class="course-name" href="?course=20" target="_blank" rel="noopener">食品業水活性檢測原理與實務班(台北班)(核發證書)</a>
                                     <div class="course-content">水活性原理、檢測方法、儀器操作實習、管理應用、常見問題解析</div>
                                 </td>
                                 <td>1天<br>(6hr)</td>
@@ -911,7 +935,7 @@
                                 <td>21</td>
                                 <td><span class="course-type type-online">線上互動</span></td>
                                 <td>
-                                    <div class="course-name">食品工廠害蟲鑑別與分析管理實務班(核發衛生講習時數6小時與證書)</div>
+                                    <a class="course-name" href="?course=21" target="_blank" rel="noopener">食品工廠害蟲鑑別與分析管理實務班(核發衛生講習時數6小時與證書)</a>
                                     <div class="course-content">常見害蟲生態特性、鑑別技巧、異物分析、管理對策、案例研討</div>
                                 </td>
                                 <td>1天<br>(6hr)</td>
@@ -924,7 +948,7 @@
                                 <td>22</td>
                                 <td><span class="course-type type-taipei">台北實地</span></td>
                                 <td>
-                                    <div class="course-name">顧客抱怨處理與溝通技巧實務班(核發證書)</div>
+                                    <a class="course-name" href="?course=22" target="_blank" rel="noopener">顧客抱怨處理與溝通技巧實務班(核發證書)</a>
                                     <div class="course-content">顧客抱怨處理原則、賠償法規、電話處理技巧、拜訪溝通、客訴分析</div>
                                 </td>
                                 <td>1天<br>(6hr)</td>
@@ -937,7 +961,7 @@
                                 <td>23</td>
                                 <td><span class="course-type type-online">線上互動</span></td>
                                 <td>
-                                    <div class="course-name">倉儲運輸衛生與食安管理訓練實務(核發衛生講習時數3小時與證書)</div>
+                                    <a class="course-name" href="?course=23" target="_blank" rel="noopener">倉儲運輸衛生與食安管理訓練實務(核發衛生講習時數3小時與證書)</a>
                                     <div class="course-content">物流業食安法規、倉儲運輸衛生管理、低溫物流管理</div>
                                 </td>
                                 <td>半天<br>(3hr)</td>
@@ -950,7 +974,7 @@
                                 <td>24</td>
                                 <td><span class="course-type type-online">線上互動</span></td>
                                 <td>
-                                    <div class="course-name">食品工廠儀器校正管理實務培訓班(核發衛生講習時數6小時與證書)</div>
+                                    <a class="course-name" href="?course=24" target="_blank" rel="noopener">食品工廠儀器校正管理實務培訓班(核發衛生講習時數6小時與證書)</a>
                                     <div class="course-content">校正管理概念、磅秤校正實務、溫度計校正實務</div>
                                 </td>
                                 <td>1天<br>(6hr)</td>
@@ -963,7 +987,7 @@
                                 <td>25</td>
                                 <td><span class="course-type type-tainan">台南實地</span></td>
                                 <td>
-                                    <div class="course-name">研發品保品質統計分析與改善實務(台南班)(核發證書)</div>
+                                    <a class="course-name" href="?course=25" target="_blank" rel="noopener">研發品保品質統計分析與改善實務(台南班)(核發證書)</a>
                                     <div class="course-content">全程電腦excel實作：檢驗能力比對、方法相關性分析、規格制定統計手法</div>
                                 </td>
                                 <td>1天<br>(6hr)</td>
@@ -976,7 +1000,7 @@
                                 <td>26</td>
                                 <td><span class="course-type type-taipei">台北實地</span></td>
                                 <td>
-                                    <div class="course-name">研發品保品質統計分析與改善實務(台北班)(核發證書)</div>
+                                    <a class="course-name" href="?course=26" target="_blank" rel="noopener">研發品保品質統計分析與改善實務(台北班)(核發證書)</a>
                                     <div class="course-content">全程電腦excel實作：檢驗能力比對、方法相關性分析、規格制定統計手法</div>
                                 </td>
                                 <td>1天<br>(6hr)</td>
@@ -989,7 +1013,7 @@
                                 <td>27</td>
                                 <td><span class="course-type type-tainan">台南實地</span></td>
                                 <td>
-                                    <div class="course-name">感官品評[基礎班]-品評概論、品評員能力篩選與訓練(核發證書)</div>
+                                    <a class="course-name" href="?course=27" target="_blank" rel="noopener">感官品評[基礎班]-品評概論、品評員能力篩選與訓練(核發證書)</a>
                                     <div class="course-content">品評概論、生理理論、品評員能力篩選與訓練、感官識別能力</div>
                                 </td>
                                 <td>1天<br>(6hr)</td>
@@ -1002,7 +1026,7 @@
                                 <td>28</td>
                                 <td><span class="course-type type-tainan">台南實地</span></td>
                                 <td>
-                                    <div class="course-name">感官品評[進階班]-定性與定量分析、食品工廠品評機制建置(核發證書)</div>
+                                    <a class="course-name" href="?course=28" target="_blank" rel="noopener">感官品評[進階班]-定性與定量分析、食品工廠品評機制建置(核發證書)</a>
                                     <div class="course-content">品評方法與統計、三角試驗法、配對比較法、描述性分析、品評機制建置</div>
                                 </td>
                                 <td>1天<br>(6hr)</td>
@@ -1015,7 +1039,7 @@
                                 <td>29</td>
                                 <td><span class="course-type type-tainan">台南實地</span></td>
                                 <td>
-                                    <div class="course-name">食品工廠損耗與浪費管理實務(核發證書)</div>
+                                    <a class="course-name" href="?course=29" target="_blank" rel="noopener">食品工廠損耗與浪費管理實務(核發證書)</a>
                                     <div class="course-content">降低損耗與浪費國際趨勢、六大Loss改善手法、七大浪費改善應用</div>
                                 </td>
                                 <td>1天<br>(6hr)</td>
@@ -1028,7 +1052,7 @@
                                 <td>30</td>
                                 <td><span class="course-type type-hybrid">台南實地+線上</span></td>
                                 <td>
-                                    <div class="course-name">食品原物料與成品抽樣統計與應用實務(核發證書)</div>
+                                    <a class="course-name" href="?course=30" target="_blank" rel="noopener">食品原物料與成品抽樣統計與應用實務(核發證書)</a>
                                     <div class="course-content">抽樣檢驗概論、計數值抽樣計畫、計量值抽樣計畫、企業應用案例</div>
                                 </td>
                                 <td>1天<br>(6hr)</td>
@@ -1041,7 +1065,7 @@
                                 <td>31</td>
                                 <td><span class="course-type type-hybrid">台南實地+線上</span></td>
                                 <td>
-                                    <div class="course-name">非追不可-追溯追蹤及電子申報平台作業研討實務(核發衛生講習時數6小時與證書)</div>
+                                    <a class="course-name" href="?course=31" target="_blank" rel="noopener">非追不可-追溯追蹤及電子申報平台作業研討實務(核發衛生講習時數6小時與證書)</a>
                                     <div class="course-content">追溯追蹤規範、電子申報平台作業方式、常見問題探討</div>
                                 </td>
                                 <td>1天<br>(6hr)</td>
@@ -1124,6 +1148,20 @@
                 </div>
             </section>
         </div>
+        <article class="shell panel course-detail" aria-labelledby="course-detail-title" hidden>
+            <a href="#courses">返回年度課程總覽</a>
+            <h1 id="course-detail-title"></h1>
+            <h2>課程簡介</h2>
+            <p class="course-detail-intro"></p>
+            <dl class="course-facts">
+                <div><dt>上課方式</dt><dd data-course-cell="1"></dd></div>
+                <div><dt>開課日期</dt><dd data-course-cell="5"></dd></div>
+                <div><dt>課程時間</dt><dd data-course-cell="3"></dd></div>
+                <div><dt>招生人數</dt><dd data-course-cell="4"></dd></div>
+                <div><dt>課程費用（含稅）</dt><dd data-course-cell="6"></dd></div>
+            </dl>
+            <div class="course-detail-register"></div>
+        </article>
     </main>
 
     <footer>
@@ -1136,6 +1174,40 @@
         (async () => {
             const endpoint = "https://food-safety-registration.foodsafety8565.workers.dev/api/registration-links";
             const rows = document.querySelectorAll("#courses .course-table tbody tr");
+            const requested = new URLSearchParams(window.location.search).get("course");
+            const selectedRow = [...rows].find(row => row.cells[0].textContent.trim() === requested);
+            const detail = document.querySelector(".course-detail");
+
+            function syncDetailRegistration() {
+                const button = selectedRow?.querySelector(".register-btn");
+                if (!button) return;
+                const copy = button.cloneNode(true);
+                copy.classList.add("button");
+                detail.querySelector(".course-detail-register").replaceChildren(copy);
+            }
+
+            if (selectedRow) {
+                const title = selectedRow.querySelector(".course-name").textContent.trim();
+                detail.querySelector("h1").textContent = title;
+                detail.querySelector(".course-detail-intro").textContent =
+                    selectedRow.querySelector(".course-content").textContent.trim();
+                for (const field of detail.querySelectorAll("[data-course-cell]")) {
+                    const cell = selectedRow.cells[Number(field.dataset.courseCell)];
+                    field.replaceChildren(...[...cell.childNodes].map(node => node.cloneNode(true)));
+                }
+                syncDetailRegistration();
+                document.querySelector(".hero").hidden = true;
+                document.querySelector("main > .content").hidden = true;
+                detail.hidden = false;
+                document.title = `${title}｜統一食安學院`;
+
+                const home = new URL(window.location.href);
+                home.search = "";
+                for (const link of document.querySelectorAll(".site-header a[href^='#'], .course-detail a[href^='#']")) {
+                    link.href = new URL(link.getAttribute("href"), home).href;
+                }
+            }
+
             try {
                 const response = await fetch(endpoint, {
                     credentials: "omit",
@@ -1167,6 +1239,8 @@
                 }
             } catch {
                 // Keep the original registration links if the service is unavailable.
+            } finally {
+                syncDetailRegistration();
             }
         })();
     </script>
@@ -1191,6 +1265,7 @@
     <script>
         (() => {
             const banner = document.querySelector("#campaign-banner");
+            if (banner.closest("[hidden]")) return;
             const stage = banner.querySelector(".banner-stage");
             const slides = [...stage.querySelectorAll(".banner-slide")];
             if (slides.length < 2) return;
